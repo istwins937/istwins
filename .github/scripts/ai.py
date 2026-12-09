@@ -121,6 +121,7 @@ DEFAULTS = {
     'temperature': 0.95,
     'max_bubbles': 4,
     'one_sentence': False,
+    'translate': False,
     'max_chat_replies_per_day': 60,
     'max_letter_replies': 5,
     'memory_every': 40,
@@ -180,8 +181,15 @@ def system_prompt(cfg):
         v = P(cfg, k)
         if v:
             parts.append((names(cfg, title) + '\n' if title else '') + names(cfg, v))
+    if C(cfg, 'translate'):
+        style = ('- 행동 묘사(*…*, (웃음) 같은 괄호)는 쓰지 말고, 실제로 보낼 말만 써.\n'
+                 '- 말은 영어로 하고, 영어 한 덩어리(말풍선 하나, 편지는 문단 하나)마다 바로 다음 줄에 그 한국어 번역을 괄호로 붙여.\n'
+                 '  예)\n  Hi! Did you sleep well?\n  (안녕! 잘 잤어?)\n'
+                 '- 괄호는 한국어 번역과 사진에만 써. 사진 카드 (사진: …) 는 한국어로만, 번역 없이 써.\n')
+    else:
+        style = '- 행동 묘사(*…*, (웃음) 같은 괄호)는 쓰지 말고, 실제로 보낼 말만 써.\n'
     parts.append(names(cfg, '형식 규칙\n- 지금은 {ai}이(가) {user}와(과) 휴대폰 메신저로 대화하는 상황이야.\n'
-                       '- 행동 묘사(*…*, (웃음) 같은 괄호)는 쓰지 말고, 실제로 보낼 말만 써.\n'
+                       + style +
                        '- 아래 [대화] 안의 [시각] 표시는 참고용이야. 답에는 시각을 붙이지 마.'))
     if OOC:
         parts.append(names(cfg, '{user}의 지시 (OOC · 대화 밖에서 남긴 지시. 여기에 대답하거나 언급하지 말고, 모든 답에 그대로 따를 것. 서로 겹치면 나중 것 우선)\n')
@@ -330,12 +338,12 @@ PHOTO_RULE = ('- 아주 가끔(대화 여러 번에 한 번 정도), 상황에 �
 SENT_END = re.compile(r'(?<=[.!?…~])\s+(?=\S)')
 
 
-def clean(text):
+def clean(text, keep_paren=False):
     text = re.sub(r'\*[^*\n]+\*', '', text)
     lines = []
     for l in text.split('\n'):
         t = l.strip()
-        if re.fullmatch(r'\([^()]*\)', t) and not PHOTO.fullmatch(t):
+        if not keep_paren and re.fullmatch(r'\([^()]*\)', t) and not PHOTO.fullmatch(t):
             continue
         t = re.sub(r'^\[[0-9: \-]+\]\s*', '', t)                      # [11-28 14:30] 같은 시각 표시
         lines.append(t)
@@ -345,13 +353,19 @@ def clean(text):
 def bubbles(cfg, text):
     limit = int(C(cfg, 'max_bubbles'))
     name = re.escape(C(cfg, 'ai_name'))
-    text = PHOTO.sub(lambda m: f'\n(사진: {m.group(1).strip()})\n', clean(text))
+    tr = bool(C(cfg, 'translate'))
+    text = PHOTO.sub(lambda m: f'\n(사진: {m.group(1).strip()})\n', clean(text, keep_paren=tr))
     parts = []
     for p in re.split(r'\n+', text):
         p = re.sub(rf'^{name}\s*[:：]\s*', '', p.strip()).strip().strip('"“”').strip()
-        if p:
+        if not p:
+            continue
+        # 번역 모드: 괄호 한 줄은 바로 앞 영어 말풍선에 붙임 → "Hi!\n(안녕!)"
+        if tr and parts and re.fullmatch(r'\([^()]*\)', p) and not PHOTO.fullmatch(p) and not PHOTO.fullmatch(parts[-1]):
+            parts[-1] += '\n' + p
+        else:
             parts.append(p)
-    if C(cfg, 'one_sentence'):      # 말풍선 하나에 한 문장
+    if C(cfg, 'one_sentence') and not tr:      # 말풍선 하나에 한 문장 (번역 모드에선 짝이 깨지므로 안 함)
         out = []
         for p in parts:
             out += [p] if PHOTO.fullmatch(p) else [x.strip() for x in SENT_END.split(p) if x.strip()]
@@ -362,7 +376,7 @@ def bubbles(cfg, text):
         if i is None:
             parts = parts[:limit]
             break
-        parts[i - 1:i + 1] = [parts[i - 1] + ' ' + parts[i]]
+        parts[i - 1:i + 1] = [parts[i - 1] + ('\n' if tr else ' ') + parts[i]]
     return parts or ['…']
 
 

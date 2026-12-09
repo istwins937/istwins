@@ -721,7 +721,7 @@ body.kb .panel-foot .composer { padding-bottom: 7px; }
   const blankChat = () => ({ chat: [], letters: {}, memory: { summary: '', upto: '' } });
   const DEF = {
     ai_name: '제로', user_name: '헤일리', timezone: 'Asia/Seoul',
-    temperature: 0.95, max_bubbles: 4, one_sentence: false, max_chat_replies_per_day: 60, max_letter_replies: 5,
+    temperature: 0.95, max_bubbles: 4, one_sentence: false, translate: false, max_chat_replies_per_day: 60, max_letter_replies: 5,
     memory_every: 40, memory_chars: 600, history: 30, history_days: 3, think: 'high'
   };
   const PHOTO_RULE = '- 아주 가끔(대화 여러 번에 한 번 정도), 상황에 어울릴 때만 사진을 보낼 수 있어. '
@@ -1648,6 +1648,10 @@ body.kb .panel-foot .composer { padding-bottom: 7px; }
   <div class="row-line" style="margin:6px 0 4px">
     <label class="label" style="margin:0">한 문장씩 끊기<span class="desc">말풍선 하나에 한 문장</span></label>
     <button type="button" class="switch" data-k="one_sentence" data-t="bool" aria-label="한 문장씩 끊기"></button>
+  </div>
+  <div class="row-line" style="margin:6px 0 4px">
+    <label class="label" style="margin:0">영어 + 한국어 번역<span class="desc">영어로 말하고 바로 아래 (번역)을 붙여요. 켜면 '한 문장씩 끊기'는 쉬어요.</span></label>
+    <button type="button" class="switch" data-k="translate" data-t="bool" aria-label="영어 + 한국어 번역"></button>
   </div>
   <div class="grid2">
     ${fieldNum('max_bubbles', '말풍선 최대', '답장 한 번에 (1~8)', 1, 8)}
