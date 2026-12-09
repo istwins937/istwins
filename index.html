@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#b2c7da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="제로">
+<meta name="format-detection" content="telephone=no">
+<title>제로</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAUMElEQVR42u2deZBV1Z3Hv2e59+2vXy+gDUoDhg5uZEZIlHFDGGfiaIAkk4JxLJNoFhJNoAIyjibBiXFiOUlqnJBKUhOiGZfozFQlqNnKKYVoUjEYM1lIM2KAVkER+u3rveec3/zxHouIpJu8fve97vOt/oMCLrx37+f+zvd3zu/8DjN7YWV1XHF7C6wsHFYWDisLh5WFw8rCYWXhsLJwWFk4rCwcVhYOKysLh5WFw8rCYWXhsLJwWFk4rCwcVhYOKwuHlYXDysrCYWXhsLJwWFk4rCwcVhYOKwuHlYXDysJhZeGwsrJwWFk4rCwcVhYOKwuHlYXDysJhZeGwsnBYWTisLBxWVhYOq9FLTtpvTnTsL44RY8f+wsIxYVGo/xx+2MKpP3nABd74+AnwAAIA7R9hiLHGj4Wjs2VM44lKARYCHEAAAHyAUDzIDcEY7NnlaM1exwdBCJo52+ccnCHeZ8CAOkwa8AEPSjdY4dzC0UERwoAAKSFigAMQdAGvDcu9++Tu3c7Lw3LXLheE3bscbUCE9EFh3jCycIaePs0YBMes2T4YZs/2ThtQs2b506epqf1KpgAG+EAVSoEBjE+0iMImxnkrR5hwgCjAoPL4vx2h3/429MJOZ/tvQvtfEfk8V4oRQQqAwXWJMQIgneOPKqoxmjDPYyAoDcYgJSWT5pR+ffa82lvm+OeeW3vr3JpMAgSUofwJRUnHw0EEYyAlEAMYigf4c78M/+TJyPbfhnb/walUGGNwXXIdErLxzOpjzVgN6eFrtYLnM89jRIhEaNYZ/tnn1i65rHLe/Gp8igEBJSgF3vmIdDAcxgAEEQYi8DLs5z8P/+TJ6Lafh19+UWrNQiEKhaluCAwB9KYQjPmWMYCBs8ZnqFVZrcaEoNNmqLdfUL3ksvIFF1TdbkIFugp0sinpSDjqTlNGAQevvSgf+V7s8R/Edj7vGoNImNwQMQZDINOSO8jBGYjg1VilyjjHnEHv8r8pLV1emjpDwYcqd6pv7TA4GoNIFAhh1++cB7+dfPJ/oiMHRShE4SixozKUAG4lA+cgoFpmtRrr7dOX/WX56vfnZ5/jowZV7ryBppPg0BrSBWLY9Tvnwf9I/vj7sUKex+LGcVoXJ0YfS3wfpSJPJM1fX1m6+tr87HN8lKA8CGHhGIdkRKSQfVU8fH/i/nuThTxPJI0QQYaK0QQSrVH/qNd8IL/imkLqVK2zHZPOdAAcWkOGgDAe3xy9+196XnpRJruMENC6M96/+kfN5/jpM9Tqm9KXLyujClXrgBDS7nBoBdmNg3vF3Xd1f39zPBSicMQo1Xk5opRUrfBajV25rLh6faZvulYZCGnhOLmhxIAA0YMnvhf90j/37N0rU92mbQeR0Q802QyfPl2tvSW9eHlZpxuTZhaOsZHBXcDFpn/r+vrGlJCIdGbAOG4IqVS4Vlh1Y/b6T+bgwXhtykc7wmE0RASFAr/ztp5Hvhfv6TGNKa+JovqcRzrNly4v3nxbOpEwugIuLByjJKPIV39o6rZfRPqmqIkRMI4bQg4ekG9/R+Xub76WiLcjH7xtyfjVc+EpUycsGQCUYlOmql89F179oamFIhcRGG3heHOfcTQZqW7t+xO8qMb3WapbH80HGQvHcYv2HOTyR8iYwDHjmPhxmI9cnsNpo3SsXeAwAHex4aa+Z7dFJg8ZR/Px7LbIhpv6uAtjIweOmQNN4St3dj/5RLS3b3KRcZiP3j795BPRr9zZLVPtMvnL28GEyhS2bI7esymZShmlxnca6qTLg8e7rlgppFLmnk3JLZujMtUW5jTgVJYIzEEmLa752/5MWrghGo/5jPoqhlIwmgFgnOqlgaOZbz3mWi5Iyka0G4/5D6/Gunv0/f/9SnePJj/g9TkeuA9lIdx9V/e+fTIUNk0nQwgQIZ/j2QwXEqkenerRkSgVcjyb4cpnJ1j9ql+by/JcjgvRuFYI5HI8l+VEzV85MwahsNm3T959VzcLBe9Mg4wcxkAk8Isnwqs+fEoiQeNBRj7PE3Fz/oWViy+tnPO2Wm+PBqFc4UND7s+ejvxsa2TvyzLZZd5YSSoE8jkej5vLryhduKgya6bf26sBjIyI3Xucn26JPP7DWLHIk12m6SGEcxQK7Ov/vv8di6u6EGQJWZBwEKDAPrji1J073UikmXDUo3E+xxctLn9yfWb2mT4Y4AHqULgMARzpV8S9X09+576k48JxGh+gfm0uy69aVrz+htzsM30Q4B+6VgIOwLBryNn01a7HNse7UuYEVconB0elwubM8e55+FUJCnBgERvWBpahiC78+Luxhx5IJpJNDhuMoVplN92SXrch091jdAGmClJAfQeDhq7CVBGL0cK/qr7t3NrPtkbLFS4liBrXrr8lvfrWbHe3UQWY2pFrjQ9Thami91Sz5Mpyd1I/tTUqm7ryToRQCC+96Mya6Q/O93UlsOARWMziAqrEvvNA0m324CoEclm+dn165Y0FXYIugwsI0SjhrP8IASFgfPhpdv7l1S9/5TWAtIaUR65Veehy428evpbzxu/oMlQeK28srF2fzmV5c/0HEdwQvvNAUpVYgAsuPCi3wWP49bbQjiE3EmmmDxWC8jn+rmXFFdcX/P3sxGXf9U1K/mvs7L+ofWpdplphhQI7fC3nJ7q2/qf+frbi+sK7lhXzOS4ENfH+RCJmx5D7620hHgtsRTqgyEEMHI89EvN9Vt921rzRisXi5qM3ZKHBGY0mFRQO6Rzec3VhcK7POT72idFeyxg4I2h89IZsLG60bqY9YIx8nz32SAwcQRkPHkj6KsJ0YLd4ems0FiNjWPOsHBUL/J1XlE4/U6kSG+VQzQDSEAksXV68bEl5+llKlUY7zHMOVWKnn6neeUWpWOCcNzF4sFiMnt4aPbBbiDAFktYGAwfCGPp96OAId5xmfm3GGIEuXlQhYEwBiXOggoULy+99X4G8sU09MUYEXLyoQiDWvEkrIjgOHRzhQ78PIYzJAwcD8NOnwkSs0QGjSRmKUqyrywzM9NmYHzDgY8pUPWfQR62x1XEM0+oeBmb6XV1GKdbUOU0iYj99Knz4pk18ODgnXcELz7uObPJ3NgbxOPX2aqiTqSaJxqi7W0Mfr5fLiaXQ26vj8SYn5ETMkXjheVdX0MQBq33hIAJ3kD8g9u6Vbojaq5SctVdlHBHcEO3dK/MHBA+iziMAOOBieFim00LKJsPBOYpFNjIixtqThghMoJDnB14VTI79MUiMjIhikTV3tooIUlI6LYaHJdxJAEf9Ba3VeNOXJOq3Mpfjw3scOolbyeB7KJc5+NiMEBHIxfAeJ5fjTce9PpVcq3EwTIZhhUFix5Db9BmOhn8De2pLhI3RwTEGUujpNQOzfBrjLhIixoCntkQYWNPRqM927BhyIQPwpDygwieMz8QriyfMj34Ye2lIytiY7SGNfau+MZAxemlI/uiHsXjCNHHOpgW3q03hGL8aFiGoVOTf+GoKAobYuI7TRDDEIPCNr6ZKxWZOn7fsdk2uDsZas2SXeXRz/OFNCecUqjd7GaflIWPgnEIPb0o8ujme7Gry9DkmbavJcV1J0hpdKfOlu3oIWHldAQa61OTNZMZARAGBhzYmvnxXT1fKjGtJ8GRZeGOMoDFn0HccGleHFQ7Tnbf3rrl+6u4XHJFo5v2tb8vb8wfn1k/2feFzveEwjat/dxyaM+hDo+n+vS2HFUIiYcZ1HK13sk51m6d/Er16+bTH/isuuppTEqwVE73Y+nh0xbum/egH8e4eQzS+MxCMIZEwoEkROQAP/f0qmTRas3FFRGvEE4YLfP6zvdufCckEtPqTd1EkaMez7u2f6eUCyaQe19GEMWjNkknT36/gBWBLA4CDfPT162nTlO+xVmyXksQF1twwdd8eKZMnvx+EDJiLfIbfurYvmxOhELVg85XvsWnTVF9/MNsUeCDVo06cBmb6XkveBmPgupRJi1vX9eXSnLkns1mZCBBgAjfdMGXPbjeRMC3YlMYYPA8DM30nToHsgePBLHAxLLyoOtaqiz8Fx0TS/HJbZMO6Ph6GYWN2CQbgYdx1W88zz0QSSdOaWal6pcjCi6pgACbNkj08zJtXi8eN1rxlc7K9fXrrlugXP9sjkzA0tmtlCv95b+K+b3elUqZlL7HWPB438+bV4E2OJfuGz6rgtDn+/AXVcom1rO5eKSS7zP33JTffF5ep0ZpTrZgzBVsfid55R09vn24ZGZyjXGLzF1RPm+PrSjCTpDygSgXGQ7hqaclQS9N3IiST5rbP9G19NCr7oP+Yo2ykJ9vc2zf0hltbq8cYGcJVS0s8FEwZWGBwcE5UxIWXlmfM8Gs13rLXor5nKRKh2zf07njWlQk6QfLyuvQkK1y3daVJjKFW4zNm+BdeWqZiMGNKkAtv2kd0Ci17d7FcZq388vXkJZsVt67tK2S5CB8/eQkkPTn65SmX2bJ3F6NTSPuTb+GNc1AZ71lR6O9Xnsdb+f21Rjxuhve4az4yteqx43ZaCiQ9OSqD5f396j0rClQOciM1D7Cdr6khNc18ZFWu1EJbelRyq7f9Ivyl23uYe2zyElR6cvi1KZXYR1blUtOMqQXZoiPIJXsmYApYurI4f0G1WOQt5qPeaenBB5L3bOySU46Y06DSk6PKYPn8BdWlK4umACYma/MWBpCBdOjmT6dd1xjT6rdEKdbXp7+2MfXovXHZTVoHmZ40oqmB65qbP52WDpEBm8w9wTiHKrDBBd6HV+VyuXEspjpR+b+LO27r3f5MSMZBIpj0BIfK2HI5/uFVucEFniqwwE/+Cr4STEhSWXzg47nFS8rZjJCy1XDUV+ZWf3zq/heFTGDtx6bu2dPq9ASAlMhmxOIl5Q98PKeyEJJs7/NDeaNEocivW3nq8LAbj7f6wdQ7fV10UeX0Gf6DDyRbb0KFQLHIBwa8bz30aiJuoNriKKd2aYxvNEQCO37j3nj9KYUij0So9U6wWmFKs3jctLgsTwhUKiwRNxs37Z87z9OFdumQ30anJhgN0YUdv3Jv/FBgfLS+YPMIGd/cP/fPPZ1ro7MT2qj6nAuoLOae52385v5E3FQqrMWnoNULygMj4zxPZdvrVI322pogJFTmCB/FIpeyY0/tGsV5K8UiP0JG+x351nb7Vo7wsWn/wICfzQoxEfkQkrJZMTDgb9zUpmS06aYmIaGymDvPu+ehVy5ZVM6mBevkE+Hf6GwYQzYtLllUvuehV+bO81S2TY+JbN/TIY2GcAEXd9/Zff+3klwgEqVOOUv2BJMZ5RIzGtdcl199cwYetNeOp7t1wLmyZAAG3oVnngx/8fM9O3e6yaTp0KNDhYAh5DJ8cK637tb0+ZdVTQ6g9j03tHNOpE6iVOD/ekf35u/Gm9sIu2XjSCHPOaeV1xRWrcnGUkblOuBEat4R75yXYbEec/ElFc9jrd8V+KdgUU9Wsxm+8MLK1+7dv/Zz6ZhrdCeQEdhG6pOYAoHC1i0RUCdFi3KZeTV21jne1e/PX/XuIiRUBpy3r8noSDiEIL/Idgy5oRDGqUFKcwZpDs5Ia1YsMjJs7lm1v7u28M4rS06STA5kOiNgdBIcROBh7HtevjTstF0DwqPihDGoVVi1yuMJc9GllfeuKC5cWHFShDxUBkIEXLkzMeEwhvEQbd/u5gs8ldJj7ZFSX95sOlJ1IOp+uVJhtSoLR+iMQe+CC6tXXFmac5YHCZQaWIhOw6KThhUQ/ve58EkYDiEaDbUOl4kc7pgwelzqEBw+AJAAo1GpMOUzrZHsMm8Z9BdeVLl0Ufnsc2qiC6jBlEHUOMrDdvYZZ8NRYNt/NzbDUZ9Uzed5MmEYp2xWGA0uIAU5LgGonwF46Nm/kZRGPzEClA8AvseUZkZDCMTi5i2D/sAsf97baudfUBmY6YsuwAfKUOnGf81s26f2NBxCwPdZLssuW1Je8w8ZzmjnkLt72Nmzy3nlZbl3n2TAyEFRLzr3veMkxwyoM8QZevs0AdOnqf7T1MzZ/uxZ/qwz/NMHfBkHOFADakeY6OhQ0WFwjNVwNAJGjqe69Zr12ff9faG+C2XGWxUEoIEK8lluDPbscrRhWmPo9yH1+sorIkiJM8+qCQHBaeZsn3MkUwYRNP4RH6hB50CYgEx0lOcYteEQAr6PfJZfuqS87pb06XOVzhyq6q40OsdwgWTKgOHP+mv10P+Oy6t4k3b3jXHFAwikYXIgMIDqQPCJCEQnwTFKw8EYhKB8XiQTes3tI++7pgADNXJktVOII8bCKAAg73VHfBy/t93rDSkXAAiTRnICGA4uYDTSI+K8BdV//Kf04HmeHmks/Z84+zjqDFOrToNjNIZDSioURMg1n/hU5oMfzQkH6kCblkdYOFpnODgHEdIjYv7bq+s+nTlrQY1y0L4lY3LAcQLDISVKJQZCI2C4UCONA2CtJj4cb2Y4OAcB6ZFDVTOLq5SDLtqAMZngOK7haAQMg2uvy61ak4ulTCNgCPsoJ5vnOGQ4iBrjRSNg3JI+f0kVBeicDRiTEo6jDYcQrFxmyse11+UbZXbpSTENZeE4keF4+SUnHDWZNJ82Ta29Jb14eRl5dEqZnYVj3AyHSzt2uCMjIhIyVy0vrl6f6Zuu1UFw6zDssAKOLU9Ee7r1hi8cXHJVGVW07eYfC0drDYdDpdf4wEx/9U2ZU89QOg3G7VACu2+lUU+hfcgoAKiyDRg2crw+iZUOTA0gS4aF401aUU+EaruOlV2KsLJwWFk4rCwcVhYOKwuHlYXDysJhZeGwsnBYWTisrCwcVhYOKwuHlYXDysJhZeGwsnBYWTisLBxWFg4rKwuHlYXDysJhZeGwsnBYWTisLBxWFg4rC4eVhcPKysJhZeGwsnBYWTisLBxWFg4rC4eVhcPKwmE18fX/ntbx2TTVYCAAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+/* ==========================================================================
+   style.css — 카톡풍 메신저 (라이트 / 다크는 기기 설정 따라감)
+   ========================================================================== */
+:root {
+  --chat-bg: #b2c7da;
+  --me: #fee500;
+  --me-text: #191919;
+  --ai: #ffffff;
+  --ai-text: #191919;
+  --page: #f2f3f5;
+  --card: #ffffff;
+  --text: #191919;
+  --sub: #6e7580;
+  --faint: #9aa1ab;
+  --line: rgba(0, 0, 0, .08);
+  --field: #f4f5f7;
+  --accent: #fee500;
+  --accent-text: #191919;
+  --danger: #e5484d;
+  --heart: #ff4d6d;
+  --chip: rgba(0, 0, 0, .12);
+  --chip-text: rgba(0, 0, 0, .55);
+  --date-pill: rgba(0, 0, 0, .14);
+  --date-text: #fff;
+  --time: rgba(0, 0, 0, .5);
+  --shadow: 0 8px 30px rgba(0, 0, 0, .16);
+  --paper: #fffdf6;
+  --paper-line: rgba(160, 130, 60, .14);
+  --photo-a: #fde2e4;
+  --photo-b: #e2ecf9;
+  --app-h: 100dvh;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chat-bg: #1b1e23;
+    --me: #f7d81b;
+    --me-text: #191919;
+    --ai: #2d3138;
+    --ai-text: #eceef1;
+    --page: #121418;
+    --card: #1e2126;
+    --text: #eceef1;
+    --sub: #9aa1ab;
+    --faint: #6e7580;
+    --line: rgba(255, 255, 255, .08);
+    --field: #2a2e34;
+    --chip: rgba(255, 255, 255, .1);
+    --chip-text: rgba(255, 255, 255, .55);
+    --date-pill: rgba(255, 255, 255, .08);
+    --date-text: #b9bec6;
+    --time: rgba(255, 255, 255, .42);
+    --shadow: 0 8px 30px rgba(0, 0, 0, .5);
+    --paper: #25221c;
+    --paper-line: rgba(255, 230, 170, .07);
+    --photo-a: #3a2a33;
+    --photo-b: #26324a;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: var(--page); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 15px; line-height: 1.45; -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: .92em; background: var(--field); padding: 1px 5px; border-radius: 5px; }
+
+/* ---------------------------------------------------------------- 큰 틀 */
+.app, .setup, .panel {
+  position: fixed; top: 0; left: 0; right: 0; margin: 0 auto;
+  width: 100%; max-width: 480px; height: var(--app-h);
+  display: flex; flex-direction: column; background: var(--page);
+}
+@media (min-width: 520px) {
+  body { background: #d9dde3; }
+  .app, .setup, .panel { box-shadow: 0 0 0 1px var(--line), 0 10px 40px rgba(0, 0, 0, .12); }
+}
+@media (min-width: 520px) and (prefers-color-scheme: dark) { body { background: #0a0b0d; } }
+.view { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
+
+.topbar {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px 8px 16px; min-height: calc(env(safe-area-inset-top) + 54px);
+  background: var(--page);
+}
+.top-title { flex: 1; margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.3px; }
+.top-actions { display: flex; gap: 2px; margin-left: auto; }
+.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text); }
+.icon-btn:active { background: var(--line); }
+.icon-btn.spin svg { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.tabbar {
+  flex: none; display: flex; background: var(--card); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 0 6px; color: var(--faint); font-size: 11px; position: relative; }
+.tab.on { color: var(--text); font-weight: 600; }
+.tab.on svg { stroke-width: 2.1; }
+.tab .dot { position: absolute; top: 6px; left: calc(50% + 10px); width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+body.kb .tabbar { display: none; }
+
+/* ---------------------------------------------------------------- 채팅 */
+#viewChat, #viewChat .topbar { background: var(--chat-bg); }
+.who { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.who-name { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avatar {
+  flex: none; width: 38px; height: 38px; border-radius: 15px; overflow: hidden;
+  display: grid; place-items: center; background: #9bb2c8; color: #fff; font-weight: 700; font-size: 16px;
+  background-size: cover; background-position: center;
+}
+@media (prefers-color-scheme: dark) { .avatar { background-color: #3a4049; } }
+.avatar.big { width: 84px; height: 84px; border-radius: 32px; font-size: 32px; }
+
+.chat-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.chat-list { padding: 6px 10px 14px; display: flex; flex-direction: column; }
+.more-hint { text-align: center; color: var(--time); font-size: 12px; padding: 6px 0 10px; }
+.empty-chat { margin: 30% auto 0; text-align: center; color: var(--time); font-size: 14px; }
+
+.date-line { align-self: center; margin: 14px 0 8px; padding: 3px 12px; border-radius: 12px; background: var(--date-pill); color: var(--date-text); font-size: 12px; }
+
+.row { display: flex; align-items: flex-end; gap: 5px; margin-top: 3px; max-width: 100%; }
+.row.first { margin-top: 10px; }
+.row.me { flex-direction: row-reverse; }
+.row .gutter { width: 40px; flex: none; align-self: flex-start; }
+.row.me .gutter { display: none; }
+.stack { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: calc(100% - 96px); }
+.row.me .stack { align-items: flex-end; max-width: calc(100% - 56px); }
+.ai-name { font-size: 12.5px; color: var(--ai-text); opacity: .8; margin: 0 0 1px 2px; }
+@media (prefers-color-scheme: light) { .ai-name { color: #3b4350; } }
+
+.bubble {
+  position: relative; padding: 7px 11px; border-radius: 15px; background: var(--ai); color: var(--ai-text);
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; font-size: 15px; line-height: 1.42;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.row.me .bubble { background: var(--me); color: var(--me-text); }
+.row.first.ai .bubble.tail { border-top-left-radius: 4px; }
+.row.first.me .bubble.tail { border-top-right-radius: 4px; }
+.bubble a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bubble.pending { opacity: .6; }
+.bubble.flash, .photo.flash, .ooc-chip.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px var(--heart); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.side { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex: none; padding-bottom: 1px; }
+.row.me .side { align-items: flex-end; }
+.time { font-size: 10.5px; color: var(--time); white-space: nowrap; }
+.heart { font-size: 11px; color: var(--heart); line-height: 1; }
+.retry { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--danger); box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.retry svg { width: 15px; height: 15px; stroke-width: 2.2; }
+
+.photo {
+  width: 210px; border-radius: 14px; overflow: hidden; background: var(--line); position: relative;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: zoom-in;
+}
+.photo.land { aspect-ratio: 4 / 3; width: 240px; }
+.photo.port { aspect-ratio: 3 / 4; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; pointer-events: none; }
+.photo .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--time); font-size: 12px; }
+.photo-card {
+  width: 176px; cursor: default; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px;
+  background: linear-gradient(150deg, var(--photo-a), var(--photo-b)); color: var(--ai-text); text-align: center;
+}
+.photo-card .cam { font-size: 18px; opacity: .75; }
+.photo-card .cap { font-size: 13.5px; line-height: 1.45; opacity: .85; word-break: keep-all; overflow-wrap: anywhere; }
+
+.ooc-chip {
+  align-self: flex-end; padding: 2px 9px; border-radius: 9px; background: var(--chip); color: var(--chip-text);
+  font-size: 11px; font-weight: 600; letter-spacing: .5px; -webkit-user-select: none; user-select: none; cursor: pointer;
+}
+
+.typing { display: inline-flex; gap: 4px; padding: 12px 13px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; }
+.typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: .8; transform: translateY(-2px); } }
+
+.composer {
+  flex: none; display: flex; align-items: flex-end; gap: 6px; background: var(--card);
+  padding: 7px 8px calc(7px); border-top: 1px solid var(--line);
+}
+.composer .plus { width: 38px; height: 38px; color: var(--sub); }
+.composer textarea {
+  flex: 1; resize: none; border: 0; outline: none; background: var(--field); border-radius: 19px;
+  padding: 8px 14px; font-size: 16px; line-height: 1.4; max-height: 132px; min-height: 38px;
+}
+.send-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); flex: none; }
+.send-btn:disabled { background: var(--field); color: var(--faint); }
+.send-btn svg { width: 20px; height: 20px; stroke-width: 2.3; }
+
+/* ---------------------------------------------------------------- 페이지 공통 (편지 · 설정) */
+.page-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 14px calc(20px); overscroll-behavior: contain; }
+#viewSettings .page-scroll { padding-bottom: 90px; }
+.card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.card-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.card-sub { color: var(--sub); font-size: 13px; margin: 0 0 12px; }
+.hint { color: var(--sub); font-size: 13px; margin: 6px 0 10px; }
+.hint.warn { color: var(--text); background: var(--field); border-radius: 12px; padding: 10px 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px;
+  background: var(--field); font-weight: 600; font-size: 15px; min-height: 42px;
+}
+.btn.primary { background: var(--accent); color: var(--accent-text); }
+.btn.danger { color: var(--danger); }
+.btn.small { padding: 6px 12px; min-height: 34px; font-size: 13.5px; border-radius: 10px; }
+.btn.wide { width: 100%; }
+.btn:disabled { opacity: .5; }
+.btn:active:not(:disabled) { filter: brightness(.95); }
+.field {
+  width: 100%; border: 1px solid transparent; outline: none; background: var(--field); border-radius: 12px;
+  padding: 10px 12px; font-size: 16px; margin: 0 0 10px;
+}
+.field:focus { border-color: var(--faint); }
+textarea.field { resize: none; line-height: 1.5; min-height: 70px; display: block; }
+.field.mono { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+select.field { appearance: none; -webkit-appearance: none; }
+.label { display: block; font-size: 13.5px; font-weight: 600; margin: 14px 0 6px; }
+.label:first-child { margin-top: 0; }
+.label .desc { display: block; color: var(--sub); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+.count { text-align: right; color: var(--faint); font-size: 11.5px; margin: -6px 2px 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.row-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.seg { display: flex; background: var(--field); border-radius: 11px; padding: 3px; margin-bottom: 10px; }
+.seg button { flex: 1; padding: 7px 0; border-radius: 9px; font-size: 13.5px; color: var(--sub); }
+.seg button.on { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+.switch { width: 50px; height: 30px; border-radius: 15px; background: var(--field); position: relative; flex: none; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s; }
+.switch.on { background: #34c759; }
+.switch.on::after { transform: translateX(20px); }
+input[type=range] { width: 100%; accent-color: #e0b800; margin: 4px 0 12px; }
+.range-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+details.fold { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+details.fold summary { cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; display: flex; justify-content: space-between; }
+details.fold summary::after { content: "▾"; color: var(--faint); }
+details.fold[open] summary::after { content: "▴"; }
+details.fold summary::-webkit-details-marker { display: none; }
+.log-item { border-radius: 12px; background: var(--field); padding: 10px 12px; margin-top: 8px; font-size: 13.5px; white-space: pre-wrap; word-break: break-word; }
+.log-item .when { color: var(--faint); font-size: 11.5px; display: block; margin-bottom: 4px; }
+.list-btn { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left; }
+.list-btn:last-child { border-bottom: 0; }
+.list-btn .arrow { color: var(--faint); }
+.profile-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.mask { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: var(--field); padding: 10px 12px; border-radius: 12px; word-break: break-all; margin-bottom: 8px; cursor: pointer; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.link { color: #2f7bf5; text-decoration: none; font-weight: 600; font-size: 14px; }
+
+.savebar {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 10px 14px;
+  background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .06);
+}
+.savebar .btn { flex: 1; }
+.savebar .btn.primary { flex: 2; }
+
+/* ---------------------------------------------------------------- 편지 */
+.today-card { text-align: center; padding: 22px 16px; }
+.today-card .env { font-size: 30px; margin-bottom: 6px; }
+.today-card p { margin: 0 0 14px; color: var(--sub); font-size: 14px; }
+.writing { display: inline-flex; align-items: center; gap: 8px; color: var(--sub); font-size: 14px; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--sub); animation: spin .8s linear infinite; display: inline-block; }
+.letter-item {
+  display: block; width: 100%; text-align: left; background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.letter-item .d { font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.letter-item .d small { color: var(--faint); font-weight: 400; font-size: 12px; }
+.letter-item .pv { color: var(--sub); font-size: 13.5px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { text-align: center; color: var(--faint); font-size: 14px; padding: 40px 0; }
+
+.paper {
+  background: var(--paper); border-radius: 6px; padding: 26px 22px 30px; margin: 4px 0 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .06);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--paper-line) 31px, var(--paper-line) 32px);
+  background-position: 0 26px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.paper .pdate { font-size: 13px; color: var(--sub); margin-bottom: 14px; line-height: 32px; }
+.paper .pbody { white-space: pre-wrap; word-break: break-word; font-size: 16px; line-height: 32px; }
+.thread { display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
+.reply { align-self: flex-start; border-radius: 14px; padding: 10px 13px; background: var(--card); max-width: 88%; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; }
+.reply.me { align-self: flex-end; background: var(--me); color: var(--me-text); }
+.reply .rw { display: block; font-size: 11.5px; opacity: .6; margin-bottom: 3px; }
+.thread-note { text-align: center; color: var(--faint); font-size: 13px; padding: 8px 0; }
+
+/* ---------------------------------------------------------------- 겹쳐 뜨는 것들 */
+.panel { z-index: 30; animation: up .18s ease; }
+@keyframes up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.panel-top { padding-left: 4px; }
+.panel-tools { flex: none; padding: 0 14px; }
+.panel-tools:empty { display: none; }
+.panel-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 14px 20px; overscroll-behavior: contain; }
+.panel-body.chatlike { background: var(--chat-bg); padding: 4px 10px 20px; }
+.panel-foot { flex: none; }
+.panel-foot:empty { display: none; }
+.panel-foot .composer { padding-bottom: calc(7px + env(safe-area-inset-bottom)); }
+body.kb .panel-foot .composer { padding-bottom: 7px; }
+.result { display: block; width: 100%; text-align: left; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.result .rm { font-size: 12px; color: var(--faint); display: flex; gap: 6px; }
+.result .rt { font-size: 14.5px; margin-top: 2px; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.result mark { background: var(--accent); color: var(--accent-text); border-radius: 3px; padding: 0 1px; }
+
+.viewer { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.sheet-wrap, .modal-wrap { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .35); animation: fade .15s ease; }
+@keyframes fade { from { opacity: 0; } }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 100%; max-width: 480px;
+  background: var(--card); border-radius: 18px 18px 0 0; padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  animation: up .18s ease;
+}
+.sheet .peek { font-size: 13px; color: var(--sub); padding: 8px 10px 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet button { display: flex; width: 100%; align-items: center; gap: 12px; padding: 14px 12px; font-size: 16px; border-radius: 12px; text-align: left; }
+.sheet button:active { background: var(--field); }
+.sheet button.danger { color: var(--danger); }
+.sheet button .ic { width: 22px; text-align: center; }
+.modal-wrap { display: grid; place-items: center; padding: 20px; }
+.modal { width: 100%; max-width: 380px; background: var(--card); border-radius: 18px; padding: 20px 18px 14px; box-shadow: var(--shadow); max-height: calc(var(--app-h) - 40px); display: flex; flex-direction: column; }
+.modal h3 { margin: 0 0 8px; font-size: 17px; }
+.modal p { margin: 0 0 14px; color: var(--sub); font-size: 14.5px; white-space: pre-wrap; }
+.modal textarea.field { min-height: 120px; max-height: 50vh; overflow-y: auto; }
+.modal .acts { display: flex; gap: 8px; margin-top: 4px; }
+.modal .acts .btn { flex: 1; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(132px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70;
+  max-width: min(88vw, 420px); background: rgba(30, 32, 36, .92); color: #fff; padding: 10px 16px; border-radius: 14px;
+  font-size: 14px; text-align: center; animation: fade .15s ease; pointer-events: none; word-break: keep-all;
+}
+@media (prefers-color-scheme: dark) { .toast { background: rgba(70, 76, 86, .96); } }
+
+/* ---------------------------------------------------------------- 설치 마법사 */
+.setup { overflow-y: auto; z-index: 40; }
+.setup-inner { padding: calc(env(safe-area-inset-top) + 40px) 22px calc(env(safe-area-inset-bottom) + 30px); }
+.setup-title { font-size: 26px; margin: 0 0 4px; letter-spacing: -.5px; }
+.setup-sub { color: var(--sub); margin: 0 0 24px; }
+.setup-step { background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+.step-head { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.step-no { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-size: 14px; }
+.setup-err { color: var(--danger); font-size: 13.5px; margin: 8px 0 0; min-height: 1em; }
+.setup-err:empty { display: none; }
+.key-box { font-family: ui-monospace, Menlo, monospace; font-size: 17px; font-weight: 600; word-break: break-all; background: var(--field); border: 2px dashed var(--faint); border-radius: 14px; padding: 16px; margin: 6px 0 10px; text-align: center; letter-spacing: .3px; -webkit-user-select: all; user-select: all; }
+.setup-repo { color: var(--faint); font-size: 12.5px; text-align: center; }
+.setup .btn { margin-top: 2px; }
+.setup .btn + .btn, .key-box + .btn { margin-top: 0; }
+#keyShow .btn { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ============================== 설치 마법사 ============================== -->
+<section id="setup" class="setup" hidden>
+  <div class="setup-inner">
+    <h1 class="setup-title">메신저 준비하기</h1>
+    <p class="setup-sub">이 기기에서 처음 한 번만 하면 돼요.</p>
+
+    <div class="setup-step" id="stepToken">
+      <div class="step-head"><span class="step-no">1</span>GitHub 토큰</div>
+      <p class="hint">GitHub → 프사 → Settings → Developer settings → Personal access tokens → Fine-grained tokens에서 이 저장소만 고르고,
+        <b>Contents</b>·<b>Actions</b>를 <b>Read and write</b>로 만든 토큰이에요.</p>
+      <input id="tokenInput" class="field" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <button id="tokenBtn" class="btn primary wide">확인</button>
+      <p class="setup-err" id="tokenErr"></p>
+    </div>
+
+    <div class="setup-step" id="stepKey" hidden>
+      <div class="step-head"><span class="step-no">2</span>열쇠</div>
+
+      <div id="keyNew" hidden>
+        <p class="hint">대화를 잠그는 열쇠를 만들어요. 처음 설치할 때 딱 한 번만 만들어요.</p>
+        <button id="keyMakeBtn" class="btn primary wide">새 열쇠 만들기</button>
+        <div id="keyShow" hidden>
+          <div class="key-box" id="keyBox"></div>
+          <button id="keyCopyBtn" class="btn wide">열쇠 복사</button>
+          <p class="hint warn">이 열쇠를 저장소 <b>Settings → Secrets and variables → Actions → New repository secret</b>에
+            이름 <code>VAULT_KEY</code>로 넣고, 메모장 등에 따로 보관하세요. <b>잃어버리면 대화를 못 엽니다.</b></p>
+          <button id="keyDoneBtn" class="btn primary wide">Secret에 넣고 따로 보관했어요</button>
+        </div>
+      </div>
+
+      <div id="keyPaste" hidden>
+        <p class="hint">이미 쓰던 저장소예요. 처음 만들 때 보관한 열쇠를 붙여 넣어 주세요.</p>
+        <input id="keyInput" class="field mono" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="열쇠 붙여넣기">
+        <button id="keyPasteBtn" class="btn primary wide">확인</button>
+      </div>
+      <p class="setup-err" id="keyErr"></p>
+    </div>
+
+    <p class="setup-repo" id="setupRepo"></p>
+  </div>
+</section>
+
+<!-- ============================== 앱 ============================== -->
+<div id="app" class="app" hidden>
+
+  <!-- 채팅 -->
+  <section class="view" id="viewChat">
+    <header class="topbar chat-top">
+      <div class="who" id="chatWho">
+        <span class="avatar" id="topAvatar"></span>
+        <span class="who-name" id="topName">제로</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="검색">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+        <button class="icon-btn" id="favBtn" aria-label="하트 모아 보기">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <button class="icon-btn" id="refreshBtn" aria-label="새로 고침">
+          <svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></button>
+      </div>
+    </header>
+    <main class="chat-scroll" id="chatScroll">
+      <div class="chat-list" id="chatList"></div>
+    </main>
+    <footer class="composer" id="composer">
+      <button class="icon-btn plus" id="photoBtn" aria-label="사진 보내기">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <input type="file" id="photoInput" accept="image/*" hidden>
+      <textarea id="msgInput" rows="1" placeholder="메시지 입력" enterkeyhint="enter"></textarea>
+      <button class="send-btn" id="sendBtn" aria-label="보내기" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </footer>
+  </section>
+
+  <!-- 편지 -->
+  <section class="view" id="viewLetters" hidden>
+    <header class="topbar"><h2 class="top-title">편지</h2></header>
+    <main class="page-scroll" id="lettersScroll">
+      <div id="letterToday"></div>
+      <div id="letterList" class="letter-list"></div>
+    </main>
+  </section>
+
+  <!-- 설정 -->
+  <section class="view" id="viewSettings" hidden>
+    <header class="topbar"><h2 class="top-title">설정</h2></header>
+    <main class="page-scroll" id="settingsScroll">
+      <div id="settingsBody"></div>
+    </main>
+    <div class="savebar" id="saveBar" hidden>
+      <button class="btn" id="revertBtn">되돌리기</button>
+      <button class="btn primary" id="saveBtn">저장</button>
+    </div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab on" data-tab="Chat">
+      <svg viewBox="0 0 24 24"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.8 0 2.4 1.5 4.5 3.9 5.7l-.9 3.3 3.8-2.4c.6.1 1.1.1 1.7.1 4.7 0 8.5-3 8.5-6.8S16.7 4.5 12 4.5z"/></svg>
+      <span>채팅</span></button>
+    <button class="tab" data-tab="Letters">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+      <span>편지</span><i class="dot" id="letterDot" hidden></i></button>
+    <button class="tab" data-tab="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4L6 18M18 18l-1.6-1.6M7.6 7.6L6 6"/></svg>
+      <span>설정</span></button>
+  </nav>
+</div>
+
+<!-- ============================== 겹쳐 뜨는 것들 ============================== -->
+<div class="panel" id="panel" hidden>
+  <header class="topbar panel-top">
+    <button class="icon-btn" id="panelBack" aria-label="닫기">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 class="top-title" id="panelTitle"></h2>
+    <div class="top-actions" id="panelActions"></div>
+  </header>
+  <div class="panel-tools" id="panelTools"></div>
+  <main class="panel-body" id="panelBody"></main>
+  <footer class="panel-foot" id="panelFoot"></footer>
+</div>
+
+<div class="viewer" id="viewer" hidden><img id="viewerImg" alt=""></div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet" id="sheetBox"></div>
+</div>
+
+<div class="modal-wrap" id="modal" hidden>
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ==========================================================================
+   core.js — GitHub 저장소를 저장소(DB)처럼 쓰기 + 암호화 + AI(GitHub Actions) 실행
+   - 데이터: data/config.json (설정), data/chat.json (대화·편지·기억), data/images/*.enc (사진)
+   - 모든 data/ 파일은 "ENC1." + base64(iv 12바이트 + AES-256-GCM 암호문) 한 줄 글자
+     (.github/scripts/ai.py 와 같은 방식 — 둘 중 하나만 바꾸면 안 됨)
+   - 이 기기에 저장: GitHub 토큰(localStorage 'gh_token'), 열쇠(localStorage 'vault_key')
+   ========================================================================== */
+(function (g) {
+    'use strict';
+    // ---------------------------------------------------------------- 저장소 위치
+    //   <계정>.github.io/<저장소>/ 로 열면 알아서 찾음. 아니면 아래 기본값
+    var OWNER = 'YOUR_GITHUB_ID', REPO = 'YOUR_REPO', BRANCH = 'main', WORKFLOW = 'ai.yml';
+    if (g.location) {
+        var m = /^([a-z0-9-]+)\.github\.io$/i.exec(g.location.hostname);
+        if (m) {
+            OWNER = m[1];
+            var first = g.location.pathname.split('/').filter(Boolean)[0];
+            REPO = first && !/\.html?$/i.test(first) ? first : m[1] + '.github.io';
+        }
+    }
+    var API = 'https://api.github.com/repos/';
+    var TXT = 'ENC1.';
+    var te = new TextEncoder(), td = new TextDecoder();
+
+    // ---------------------------------------------------------------- 기기에 저장하는 값
+    function ls(k, v) {
+        try {
+            if (v === undefined) return localStorage.getItem(k) || '';
+            if (v) localStorage.setItem(k, v); else localStorage.removeItem(k);
+        } catch (e) { return ''; }
+    }
+    var token = function (v) { return ls('gh_token', v); };
+    var keyText = function (v) { return ls('vault_key', v); };
+
+    // ---------------------------------------------------------------- base64
+    function b64(u8) {
+        var s = '';
+        for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+        return btoa(s);
+    }
+    function unb64(s) {
+        s = String(s).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+        s += '='.repeat((4 - s.length % 4) % 4);
+        var bin = atob(s), u8 = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        return u8;
+    }
+
+    // ---------------------------------------------------------------- 암호화
+    var aesKey = null, aesFor = '';
+    function newKey() { return b64(g.crypto.getRandomValues(new Uint8Array(32))); }   // 처음 한 번: 열쇠 만들기
+    async function key() {
+        var k = keyText().replace(/\s+/g, '');
+        if (!k) throw Object.assign(new Error('이 기기에 열쇠가 없어요. 설정에서 열쇠를 넣어 주세요.'), { code: 'nokey' });
+        if (aesKey && aesFor === k) return aesKey;
+        var raw = unb64(k);
+        if (raw.length !== 32) throw Object.assign(new Error('열쇠 모양이 틀려요.'), { code: 'badkey' });
+        aesKey = await g.crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+        aesFor = k;
+        return aesKey;
+    }
+    async function seal(bytes) {
+        var iv = g.crypto.getRandomValues(new Uint8Array(12));
+        var ct = new Uint8Array(await g.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, await key(), bytes));
+        var out = new Uint8Array(12 + ct.length); out.set(iv, 0); out.set(ct, 12);
+        return TXT + b64(out);
+    }
+    async function unseal(text) {
+        text = String(text).trim();
+        if (text.indexOf(TXT) !== 0) return te.encode(text);           // 아직 안 잠긴 파일
+        var raw = unb64(text.slice(TXT.length));
+        try {
+            return new Uint8Array(await g.crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.subarray(0, 12) }, await key(), raw.subarray(12)));
+        } catch (e) {
+            if (e.code) throw e;
+            throw Object.assign(new Error('열쇠가 맞지 않아요.'), { code: 'badkey' });
+        }
+    }
+
+    // ---------------------------------------------------------------- GitHub API
+    async function api(p, opts) {
+        opts = opts || {};
+        if (!token()) throw Object.assign(new Error('GitHub 토큰을 먼저 넣어 주세요.'), { code: 'notoken' });
+        var res = await fetch(API + OWNER + '/' + REPO + p, {
+            method: opts.method || 'GET', cache: 'no-store',
+            headers: Object.assign({ Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28' }, opts.body ? { 'Content-Type': 'application/json' } : {}, opts.headers || {}),
+            body: opts.body ? JSON.stringify(opts.body) : undefined
+        });
+        if (opts.raw) return res;
+        if (!res.ok) {
+            var msg = ''; try { msg = (await res.json()).message || ''; } catch (e) {}
+            throw Object.assign(new Error('GitHub ' + res.status + ' ' + msg), { status: res.status });
+        }
+        return res.status === 204 ? null : res.json();
+    }
+    var enc = function (p) { return p.split('/').map(encodeURIComponent).join('/'); };
+
+    // 파일 읽기 → { text, sha } (없으면 null)
+    async function readText(p) {
+        var res = await api('/contents/' + enc(p) + '?ref=' + BRANCH + '&t=' + Date.now(), { raw: true });
+        if (res.status === 404) return null;
+        if (!res.ok) throw Object.assign(new Error('GitHub ' + res.status), { status: res.status });
+        var j = await res.json();
+        if (j.encoding === 'base64' && j.content) return { text: td.decode(unb64(j.content)), sha: j.sha };
+        // 1MB 넘는 파일은 내용이 안 옴 → raw 로 다시
+        var r2 = await api('/contents/' + enc(p) + '?ref=' + BRANCH + '&t=' + Date.now(), { raw: true, headers: { Accept: 'application/vnd.github.raw' } });
+        return { text: await r2.text(), sha: j.sha };
+    }
+    async function readJSON(p, fallback) {
+        var f = await readText(p);
+        if (!f) return { data: fallback, sha: null };
+        return { data: JSON.parse(td.decode(await unseal(f.text))), sha: f.sha };
+    }
+    async function putText(p, text, sha, message) {
+        return api('/contents/' + enc(p), { method: 'PUT', body: Object.assign({ message: message || ('저장: ' + p), content: btoa(text), branch: BRANCH }, sha ? { sha: sha } : {}) });
+    }
+
+    // 고치기: 최신본을 받아서 mutate(data) 로 바꾸고 저장. 그 사이 AI가 먼저 저장했으면(409) 다시 받아서 한 번 더
+    var queue = Promise.resolve();
+    function modifyJSON(p, fallback, mutate, message) {
+        var job = queue.then(async function () {
+            for (var i = 0; i < 5; i++) {
+                var cur = await readJSON(p, JSON.parse(JSON.stringify(fallback)));
+                var next = mutate(cur.data) || cur.data;
+                try {
+                    await putText(p, await seal(te.encode(JSON.stringify(next, null, 1))), cur.sha, message);
+                    return next;
+                } catch (e) {
+                    if (e.status !== 409 && e.status !== 422) throw e;
+                    await new Promise(function (r) { setTimeout(r, 800 * (i + 1)); });
+                }
+            }
+            throw new Error('저장이 계속 겹쳐요. 잠시 뒤 다시 해 주세요.');
+        });
+        queue = job.catch(function () {});
+        return job;
+    }
+
+    // ---------------------------------------------------------------- 사진
+    // 줄여서(긴 변 1280) JPEG → 암호화 → data/images/<이름>.enc
+    async function uploadImage(file, folder) {
+        var bmp = await createImageBitmap(file);
+        var s = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.85); });
+        var bytes = new Uint8Array(await blob.arrayBuffer());
+        var p = 'data/images/' + (folder || 'chat') + '/' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.enc';
+        await putText(p, await seal(bytes), null, '사진');
+        imgCache[p] = URL.createObjectURL(blob);
+        return { path: p, land: c.width > c.height, url: imgCache[p] };
+    }
+    var imgCache = {};
+    async function imageURL(p) {         // 암호화된 사진 → 화면에 띄울 주소
+        if (imgCache[p]) return imgCache[p];
+        var f = await readText(p);
+        if (!f) return '';
+        imgCache[p] = URL.createObjectURL(new Blob([await unseal(f.text)], { type: 'image/jpeg' }));
+        return imgCache[p];
+    }
+
+    // ---------------------------------------------------------------- AI 실행 (GitHub Actions)
+    // mode: chat | letter | reply | memory. 끝날 때까지 기다림 → 'success' | 'failure' | 'timeout'
+    async function runAI(mode, inputs) {
+        var wf = '/actions/workflows/' + WORKFLOW;
+        var before = {};
+        try { ((await api(wf + '/runs?per_page=10')).workflow_runs || []).forEach(function (r) { before[r.id] = 1; }); } catch (e) {}
+        await api(wf + '/dispatches', { method: 'POST', body: { ref: BRANCH, inputs: Object.assign({ mode: mode }, inputs || {}) } });
+        for (var i = 0; i < 40; i++) {                         // 최대 약 6분
+            await new Promise(function (r) { setTimeout(r, i < 3 ? 5000 : 9000); });
+            var run = null;
+            try { run = ((await api(wf + '/runs?event=workflow_dispatch&per_page=10')).workflow_runs || []).filter(function (r) { return !before[r.id]; }).pop(); } catch (e) {}
+            if (!run || run.status !== 'completed') continue;
+            return run.conclusion === 'success' ? 'success' : 'failure';
+        }
+        return 'timeout';
+    }
+
+    // AI가 저장한 뒤 바로 읽으면 옛 파일이 올 때가 있음 → updated_at 이 바뀔 때까지 몇 번 더
+    async function reloadUntilChanged(p, fallback, oldStamp, tries) {
+        var cur;
+        for (var i = 0; i < (tries || 6); i++) {
+            cur = await readJSON(p, fallback);
+            if ((cur.data && cur.data.updated_at) !== oldStamp) return cur.data;
+            await new Promise(function (r) { setTimeout(r, 2500); });
+        }
+        return cur.data;
+    }
+
+    g.Core = {
+        repo: function () { return OWNER + '/' + REPO; },
+        token: token, keyText: keyText, newKey: newKey,
+        seal: seal, unseal: unseal, b64: b64, unb64: unb64,
+        api: api, readJSON: readJSON, modifyJSON: modifyJSON,
+        uploadImage: uploadImage, imageURL: imageURL,
+        runAI: runAI, reloadUntilChanged: reloadUntilChanged
+    };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* ==========================================================================
+   app.js — 화면 동작 (채팅 · 편지 · 설정 · 설치 마법사)
+   - 데이터 읽기/쓰기는 전부 Core.readJSON / Core.modifyJSON 으로만
+   - 콘솔에 대화 내용 · 토큰 · 열쇠를 찍지 않음
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- 기본
+  const $ = s => document.querySelector(s);
+  const CHAT = 'data/chat.json', CONFIG = 'data/config.json';
+  const blankChat = () => ({ chat: [], letters: {}, memory: { summary: '', upto: '' } });
+  const DEF = {
+    ai_name: '제로', user_name: '헤일리', timezone: 'Asia/Seoul',
+    temperature: 0.95, max_bubbles: 4, one_sentence: false, max_chat_replies_per_day: 60, max_letter_replies: 5,
+    memory_every: 40, memory_chars: 600, history: 30, history_days: 3, think: 'high'
+  };
+  const PHOTO_RULE = '- 아주 가끔(대화 여러 번에 한 번 정도), 상황에 어울릴 때만 사진을 보낼 수 있어. '
+    + '그때는 말풍선 하나를 통째로 (사진: 무엇을 찍은 사진인지 짧은 설명) 형식으로 써. 괄호는 사진에만 써.';
+  const OOC_G = /\*\s*OOC\s*[:：][\s\S]*?\*/gi;
+  const PHOTO_RE = /^\(\s*사진\s*[:：]\s*([^()]+?)\s*\)$/;
+  const WEEK = '일월화수목금토';
+  const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+  function stamp(d = new Date()) {   // 2026-11-28T20:00:05+09:00
+    const p = n => String(Math.abs(n)).padStart(2, '0'), o = -d.getTimezoneOffset();
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
+         + `${o >= 0 ? '+' : '-'}${p(Math.trunc(o / 60))}:${p(o % 60)}`;
+  }
+  const uid = pre => pre + Date.now().toString(16) + Math.random().toString(16).slice(2, 6);
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function linkify(t) {
+    t = String(t || '');
+    const re = /https?:\/\/[^\s<>"']+/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(t))) {
+      let u = m[0];
+      const trail = (u.match(/[.,!?~)\]]+$/) || [''])[0];
+      u = u.slice(0, u.length - trail.length);
+      out += esc(t.slice(last, m.index)) + `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`;
+      last = m.index + u.length;
+      re.lastIndex = last;
+    }
+    return out + esc(t.slice(last));
+  }
+  const stripOOC = t => String(t || '').replace(OOC_G, '').replace(/[ \t]{2,}/g, ' ').trim();
+  const oocOnly = m => m.from === 'me' && !m.img && !stripOOC(m.text);
+  function hm(at) {
+    const h = +at.slice(11, 13), mm = at.slice(14, 16);
+    return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + mm;
+  }
+  function dayLabel(day) {
+    const [y, mo, d] = day.split('-').map(Number);
+    return `${y}년 ${mo}월 ${d}일 ${WEEK[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]}요일`;
+  }
+  const shortDay = day => `${+day.slice(0, 4)}. ${+day.slice(5, 7)}. ${+day.slice(8, 10)}.`;
+  const letterDay = () => stamp(new Date(Date.now() - 5 * 3600e3)).slice(0, 10);   // 새벽 5시 전은 어제
+  function josa(word, pair) {
+    const c = String(word).charCodeAt(String(word).length - 1);
+    const has = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28;
+    const [a, b] = pair.split('/');
+    return word + (has ? a : b);
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  // ---------------------------------------------------------------- 상태
+  let cfg = {}, cfgExists = false, store = blankChat(), loaded = false;
+  let curTab = 'Chat', avatarURL = '';
+  const imgReady = {};                         // 사진 경로 → 화면 주소 (깜빡임 없이 다시 그리기)
+  const aiName = () => cfg.ai_name || DEF.ai_name;
+  const userName = () => cfg.user_name || DEF.user_name;
+  const who = r => r.from === 'ai' ? aiName() : userName();
+
+  function setStore(data) {
+    data = data || blankChat();
+    data.chat = Array.isArray(data.chat) ? data.chat : [];
+    data.letters = data.letters || {};
+    data.memory = data.memory || { summary: '', upto: '' };
+    const ids = new Set(data.chat.map(x => x.id));
+    const pend = store.chat.filter(x => x._pending && !ids.has(x.id));   // 아직 저장 중인 내 말풍선은 남김
+    if (pend.length) data.chat = data.chat.concat(pend).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    store = data;
+  }
+  function saveChat(mutate, message) {
+    return Core.modifyJSON(CHAT, blankChat(), d => {
+      d.chat = Array.isArray(d.chat) ? d.chat : [];
+      d.letters = d.letters || {};
+      d.memory = d.memory || { summary: '', upto: '' };
+      return mutate(d) || d;
+    }, message);
+  }
+
+  // AI 실행은 한 번에 하나씩 (Actions 대기열은 하나만 쌓이므로 여기서 줄 세움)
+  let aiQueue = Promise.resolve();
+  function runAI(mode, inputs) {
+    const job = aiQueue.then(() => Core.runAI(mode, inputs));
+    aiQueue = job.catch(() => {});
+    return job;
+  }
+  async function afterRun(result, failMsg) {
+    if (result === 'success') return true;
+    toast(failMsg || '답장을 못 받았어요. GitHub → Actions → ai 기록을 확인해 주세요', 4000);
+    return false;
+  }
+
+  // ---------------------------------------------------------------- 알림 · 창
+  let toastT;
+  function toast(msg, ms = 2000) {
+    const t = $('#toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms);
+  }
+  function fail(e, msg) {
+    const code = e && e.code, st = e && e.status;
+    if (code === 'notoken') { toast('GitHub 토큰을 넣어 주세요'); openSetup(); return; }
+    if (code === 'nokey') { toast('이 기기에 열쇠가 없어요'); openSetup(); return; }
+    if (code === 'badkey') { toast('열쇠가 맞지 않아요'); openSetup('열쇠가 맞지 않아요. 처음 만들 때 보관한 열쇠를 넣어 주세요.'); return; }
+    if (st === 401 || st === 403 || st === 404) { toast('토큰 권한(Contents·Actions 읽기/쓰기)을 확인해 주세요', 3500); return; }
+    toast(msg || (e && e.message) || '문제가 생겼어요', 3000);
+  }
+
+  function modal(html, ready) {
+    const w = $('#modal'), b = $('#modalBox');
+    b.innerHTML = html; w.hidden = false;
+    return new Promise(res => {
+      const done = v => { w.hidden = true; b.innerHTML = ''; w.onclick = null; res(v); };
+      w.onclick = e => { if (e.target === w) done(null); };
+      ready(b, done);
+    });
+  }
+  function ask(title, msg, okText = '확인', danger = false) {
+    return modal(`<h3>${esc(title)}</h3>${msg ? `<p>${esc(msg)}</p>` : ''}
+      <div class="acts"><button class="btn" data-a="no">취소</button>
+      <button class="btn ${danger ? 'danger' : 'primary'}" data-a="ok">${esc(okText)}</button></div>`, (b, done) => {
+      b.querySelector('[data-a=no]').onclick = () => done(false);
+      b.querySelector('[data-a=ok]').onclick = () => done(true);
+    }).then(v => !!v);
+  }
+  function editText(title, value, opt = {}) {
+    return modal(`<h3>${esc(title)}</h3>${opt.desc ? `<p>${esc(opt.desc)}</p>` : ''}
+      <textarea class="field ${opt.mono ? 'mono' : ''}" id="mEdit" autocapitalize="off" spellcheck="${opt.mono ? 'false' : 'true'}"></textarea>
+      <div class="acts"><button class="btn" data-a="no">취소</button><button class="btn primary" data-a="ok">${esc(opt.ok || '저장')}</button></div>`, (b, done) => {
+      const ta = b.querySelector('#mEdit');
+      ta.value = value || '';
+      if (opt.mono) ta.style.minHeight = '80px';
+      b.querySelector('[data-a=no]').onclick = () => done(null);
+      b.querySelector('[data-a=ok]').onclick = () => done(ta.value);
+      setTimeout(() => { ta.focus(); }, 50);
+    });
+  }
+  function sheet(peek, items) {
+    const w = $('#sheet'), b = $('#sheetBox');
+    b.innerHTML = (peek ? `<div class="peek">${esc(peek)}</div>` : '') + items.map((it, i) =>
+      `<button data-i="${i}" class="${it.danger ? 'danger' : ''}"><span class="ic">${it.ic}</span>${esc(it.label)}</button>`).join('');
+    w.hidden = false;
+    const close = () => { w.hidden = true; };
+    w.onclick = e => { if (e.target === w) close(); };
+    b.querySelectorAll('button').forEach(btn => { btn.onclick = () => { close(); items[+btn.dataset.i].fn(); }; });
+  }
+  async function copy(t) {
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    toast('복사했어요');
+  }
+
+  // 꾹 누르기 (500ms) · PC 는 오른쪽 클릭
+  function onLongPress(box, selector, handler) {
+    let t = null, sx = 0, sy = 0, fired = false, firedAt = 0;
+    const cancel = () => { clearTimeout(t); t = null; };
+    box.addEventListener('pointerdown', e => {
+      fired = false;
+      const el = e.target.closest(selector);
+      if (!el || e.button > 0) return;
+      sx = e.clientX; sy = e.clientY; cancel();
+      t = setTimeout(() => { t = null; fired = true; firedAt = Date.now(); if (navigator.vibrate) navigator.vibrate(8); handler(el); }, 500);
+    });
+    box.addEventListener('pointermove', e => { if (t && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel(); });
+    box.addEventListener('pointerup', cancel);
+    box.addEventListener('pointercancel', cancel);
+    box.addEventListener('scroll', cancel, true);
+    box.addEventListener('contextmenu', e => {
+      const el = e.target.closest(selector);
+      if (!el) return;
+      e.preventDefault();
+      if (Date.now() - firedAt < 1500) return;      // 폰에서 꾹 누르기로 이미 열었음
+      cancel(); fired = true; handler(el);
+    });
+    box.addEventListener('click', e => { if (fired) { e.preventDefault(); e.stopPropagation(); fired = false; } }, true);
+  }
+
+  // 겹쳐 뜨는 화면 (검색 · 하트 · 편지 · 보관함)
+  let panelOnClose = null;
+  function openPanel(o) {
+    $('#panelTitle').textContent = o.title || '';
+    $('#panelActions').innerHTML = o.actions || '';
+    $('#panelTools').innerHTML = o.tools || '';
+    const body = $('#panelBody');
+    body.className = 'panel-body' + (o.chatlike ? ' chatlike' : '');
+    body.innerHTML = o.body || '';
+    $('#panelFoot').innerHTML = o.foot || '';
+    panelOnClose = o.onClose || null;
+    $('#panel').hidden = false;
+    body.scrollTop = 0;
+  }
+  function closePanel() {
+    if ($('#panel').hidden) return;
+    $('#panel').hidden = true;
+    $('#panelBody').innerHTML = ''; $('#panelFoot').innerHTML = ''; $('#panelTools').innerHTML = ''; $('#panelActions').innerHTML = '';
+    const f = panelOnClose; panelOnClose = null;
+    if (f) f();
+  }
+  $('#panelBack').onclick = closePanel;
+
+  function showViewer(url) {
+    if (!url) return;
+    $('#viewerImg').src = url; $('#viewer').hidden = false;
+  }
+  $('#viewer').onclick = () => { $('#viewer').hidden = true; $('#viewerImg').removeAttribute('src'); };
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('#viewer').hidden) $('#viewer').click();
+    else if (!$('#sheet').hidden) $('#sheet').hidden = true;
+    else if (!$('#panel').hidden && $('#modal').hidden) closePanel();
+  });
+
+  // ---------------------------------------------------------------- 화면 높이 (키보드가 올라와도 입력창이 보이게)
+  let stick = true;
+  function fitViewport() {
+    const vv = window.visualViewport;
+    const h = vv ? vv.height : window.innerHeight;
+    document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+    if (vv && vv.offsetTop > 0 && isTouch) window.scrollTo(0, 0);
+    if (stick && curTab === 'Chat') chatScroll.scrollTop = chatScroll.scrollHeight;
+  }
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', fitViewport);
+    visualViewport.addEventListener('scroll', fitViewport);
+  }
+  window.addEventListener('resize', fitViewport);
+  if (isTouch) {
+    document.addEventListener('focusin', e => { if (e.target.matches('textarea, input:not([type=file]):not([type=range])')) document.body.classList.add('kb'); });
+    document.addEventListener('focusout', () => setTimeout(() => {
+      const a = document.activeElement;
+      if (!a || !a.matches || !a.matches('textarea, input')) document.body.classList.remove('kb');
+    }, 60));
+  }
+  function autoSize(el, max) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight + 2, max || 99999) + 'px';
+  }
+
+  // ---------------------------------------------------------------- 설치 마법사
+  let madeKey = '';
+  function openSetup(keyMsg) {
+    $('#app').hidden = true; closePanel();
+    $('#setup').hidden = false;
+    $('#setupRepo').textContent = '저장소: ' + Core.repo();
+    $('#tokenErr').textContent = '';
+    if (!Core.token()) {
+      $('#stepToken').hidden = false; $('#stepKey').hidden = true;
+      return;
+    }
+    $('#stepToken').hidden = true;
+    keyStep(keyMsg);
+  }
+  async function keyStep(msg) {
+    $('#stepKey').hidden = false;
+    $('#keyNew').hidden = true; $('#keyPaste').hidden = true;
+    $('#keyErr').textContent = msg || '';
+    let exists;
+    try {
+      const r = await Core.api('/contents/' + CONFIG + '?ref=main&t=' + Date.now(), { raw: true });
+      if (r.status === 404) exists = false;
+      else if (r.ok) exists = true;
+      else throw Object.assign(new Error('GitHub ' + r.status), { status: r.status });
+    } catch (e) {
+      $('#stepKey').hidden = true; $('#stepToken').hidden = false;
+      $('#tokenErr').textContent = '저장소에 접근하지 못했어요. 토큰의 저장소·권한(Contents·Actions 읽기/쓰기)을 확인해 주세요.';
+      return;
+    }
+    $('#keyNew').hidden = exists; $('#keyPaste').hidden = !exists;
+    if (!exists) { $('#keyShow').hidden = !madeKey; $('#keyMakeBtn').hidden = !!madeKey; }
+  }
+  $('#tokenBtn').onclick = async () => {
+    const v = $('#tokenInput').value.trim();
+    if (!v) return;
+    const btn = $('#tokenBtn'); btn.disabled = true; btn.textContent = '확인하는 중…';
+    Core.token(v);
+    try { await Core.api(''); }
+    catch (e) {
+      Core.token('');
+      $('#tokenErr').textContent = e.status === 401 ? '토큰이 맞지 않아요. 다시 복사해 주세요.'
+        : '이 저장소(' + Core.repo() + ')에 접근하지 못했어요. 토큰을 만들 때 이 저장소를 골랐는지 확인해 주세요.';
+      btn.disabled = false; btn.textContent = '확인';
+      return;
+    }
+    btn.disabled = false; btn.textContent = '확인';
+    $('#tokenInput').value = ''; $('#tokenErr').textContent = '';
+    $('#stepToken').hidden = true;
+    keyStep();
+  };
+  $('#keyMakeBtn').onclick = () => {
+    madeKey = Core.newKey();
+    $('#keyBox').textContent = madeKey;
+    $('#keyShow').hidden = false; $('#keyMakeBtn').hidden = true;
+  };
+  $('#keyCopyBtn').onclick = () => copy(madeKey);
+  $('#keyDoneBtn').onclick = async () => {
+    const ok = await ask('열쇠를 보관했나요?', 'Secret VAULT_KEY 에 넣고, 따로도 보관했는지 한 번 더 확인해 주세요. 잃어버리면 대화를 열 수 없어요.', '네, 보관했어요');
+    if (!ok) return;
+    Core.keyText(madeKey); madeKey = '';
+    enterApp(true);
+  };
+  $('#keyPasteBtn').onclick = async () => {
+    const v = $('#keyInput').value.replace(/\s+/g, '');
+    if (!v) return;
+    const old = Core.keyText();
+    Core.keyText(v);
+    try { await Core.readJSON(CONFIG, {}); }
+    catch (e) {
+      Core.keyText(old);
+      $('#keyErr').textContent = e.code === 'badkey' ? '열쇠가 맞지 않아요. 다시 확인해 주세요.' : (e.message || '확인하지 못했어요.');
+      return;
+    }
+    $('#keyInput').value = '';
+    enterApp(false);
+  };
+
+  async function enterApp(first) {
+    $('#setup').hidden = true; $('#app').hidden = false;
+    fitViewport();
+    const ok = await loadAll(true);
+    if (ok && (first || !cfgExists)) {
+      switchTab('Settings');
+      toast('먼저 프로필 · 프롬프트 · 모델을 저장해 주세요', 3500);
+    }
+  }
+
+  async function loadAll(firstTime) {
+    let c, s;
+    try {
+      [c, s] = await Promise.all([Core.readJSON(CONFIG, null), Core.readJSON(CHAT, null)]);
+    } catch (e) { fail(e, '불러오지 못했어요'); return false; }
+    cfgExists = !!c.data; cfg = c.data || {};
+    setStore(s.data); loaded = true;
+    await applyProfile();
+    renderChat(firstTime);
+    renderLetters();
+    if (!dirtyKeys().length || firstTime) renderSettings(); else refreshMemoryCard();
+    return true;
+  }
+
+  async function applyProfile() {
+    const n = aiName();
+    $('#topName').textContent = n;
+    document.title = n;
+    avatarURL = '';
+    if (cfg.ai_photo) { try { avatarURL = await Core.imageURL(cfg.ai_photo); } catch (e) { avatarURL = ''; } }
+    paintAvatar($('#topAvatar'));
+  }
+  function paintAvatar(el, url) {
+    url = url === undefined ? avatarURL : url;
+    if (url) { el.style.backgroundImage = `url("${url}")`; el.textContent = ''; }
+    else { el.style.backgroundImage = ''; el.textContent = (aiName()[0] || '?'); }
+  }
+  const avatarHTML = () => avatarURL
+    ? `<span class="avatar" style="background-image:url('${esc(avatarURL)}')"></span>`
+    : `<span class="avatar">${esc(aiName()[0] || '?')}</span>`;
+
+  // ---------------------------------------------------------------- 탭
+  const tabScroll = {};
+  function switchTab(t) {
+    if (t === curTab) return;
+    const cur = $('#view' + curTab);
+    const sc = cur.querySelector('.chat-scroll, .page-scroll');
+    if (sc) tabScroll[curTab] = sc.scrollTop;
+    curTab = t;
+    ['Chat', 'Letters', 'Settings'].forEach(v => { $('#view' + v).hidden = v !== t; });
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    if (t === 'Letters') { $('#letterDot').hidden = true; renderLetters(); }
+    if (t === 'Settings') refreshMemoryCard();
+    const nsc = $('#view' + t).querySelector('.chat-scroll, .page-scroll');
+    if (t === 'Chat') { if (stick) chatScroll.scrollTop = chatScroll.scrollHeight; else if (tabScroll.Chat != null) chatScroll.scrollTop = tabScroll.Chat; }
+    else if (nsc && tabScroll[t] != null) nsc.scrollTop = tabScroll[t];
+  }
+  document.querySelectorAll('.tab').forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
+
+  // ================================================================ 채팅
+  const chatScroll = $('#chatScroll'), chatList = $('#chatList');
+  const input = $('#msgInput'), sendBtn = $('#sendBtn');
+  let renderCount = 200;
+  let sendTimer = null, aiBusy = false, again = false, lastSave = Promise.resolve();
+
+  function rowHTML(m, first, showTime, retry) {
+    const me = m.from === 'me';
+    const t = stripOOC(m.text);
+    const pend = m._pending ? ' pending' : '';
+    let body = '';
+    if (m.img) {
+      const url = m._localUrl || imgReady[m.img];
+      body += `<div class="photo ${m.land ? 'land' : 'port'} msg${pend}" data-id="${esc(m.id)}" data-path="${esc(m.img)}">`
+        + (url ? `<img src="${esc(url)}" alt="">` : '<span class="loading">사진 불러오는 중…</span>') + '</div>';
+    }
+    if (t) {
+      const pm = !me && t.match(PHOTO_RE);
+      body += pm
+        ? `<div class="photo port photo-card msg" data-id="${esc(m.id)}"><span class="cam">📷</span><span class="cap">${esc(pm[1])}</span></div>`
+        : `<div class="bubble msg${first ? ' tail' : ''}${pend}" data-id="${esc(m.id)}">${linkify(t)}</div>`;
+    }
+    if (!t && !m.img) body = `<div class="ooc-chip msg" data-id="${esc(m.id)}">OOC</div>`;
+    const side = `<div class="side">${m.fav ? '<span class="heart">♥</span>' : ''}`
+      + (retry ? '<button class="retry" data-retry aria-label="다시 요청"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></button>' : '')
+      + (showTime && !m._pending ? `<span class="time">${hm(m.at)}</span>` : '') + '</div>';
+    return `<div class="row ${me ? 'me' : 'ai'}${first ? ' first' : ''}">`
+      + (me ? '' : `<div class="gutter">${first ? avatarHTML() : ''}</div>`)
+      + `<div class="stack">${!me && first ? `<div class="ai-name">${esc(aiName())}</div>` : ''}${body}</div>${side}</div>`;
+  }
+  function rowsHTML(items, retryId) {
+    let h = '';
+    for (let i = 0; i < items.length; i++) {
+      const m = items[i], prev = items[i - 1], next = items[i + 1], day = String(m.at).slice(0, 10);
+      const newDay = !prev || prev.at.slice(0, 10) !== day;
+      if (newDay) h += `<div class="date-line">${dayLabel(day)}</div>`;
+      const first = newDay || prev.from !== m.from;
+      const last = !next || next.from !== m.from || next.at.slice(0, 16) !== m.at.slice(0, 16);
+      h += rowHTML(m, first, last, retryId === m.id);
+    }
+    return h;
+  }
+  function typingHTML() {
+    const lastMsg = store.chat[store.chat.length - 1];
+    const first = !lastMsg || lastMsg.from !== 'ai';
+    return `<div class="row ai${first ? ' first' : ''}"><div class="gutter">${first ? avatarHTML() : ''}</div>`
+      + `<div class="stack">${first ? `<div class="ai-name">${esc(aiName())}</div>` : ''}`
+      + '<div class="bubble tail typing"><i></i><i></i><i></i></div></div></div>';
+  }
+  // 답을 못 받은 내 마지막 메시지 (↻ 다시 요청 버튼 자리)
+  function retryTarget() {
+    if (aiBusy || sendTimer) return null;
+    const up = store.answered_upto || '';
+    for (let i = store.chat.length - 1; i >= 0; i--) {
+      const m = store.chat[i];
+      if (m.from !== 'me') return null;
+      if (m._pending) return null;
+      if (!oocOnly(m)) return m.at > up ? m.id : null;
+    }
+    return null;
+  }
+  function loadImages(root) {
+    root.querySelectorAll('.photo[data-path]').forEach(el => {
+      if (el.querySelector('img')) return;
+      const p = el.dataset.path;
+      Core.imageURL(p).then(u => {
+        if (!u) { const l = el.querySelector('.loading'); if (l) l.textContent = '사진이 없어요'; return; }
+        imgReady[p] = u;
+        el.innerHTML = `<img src="${esc(u)}" alt="">`;
+      }).catch(() => { const l = el.querySelector('.loading'); if (l) l.textContent = '사진을 못 불러왔어요'; });
+    });
+  }
+  function renderChat(toBottom) {
+    const near = chatScroll.scrollHeight - chatScroll.scrollTop - chatScroll.clientHeight < 140;
+    const all = store.chat, start = Math.max(0, all.length - renderCount);
+    let h = start > 0 ? '<div class="more-hint">위로 올리면 이전 대화가 보여요</div>' : '';
+    if (!all.length && !aiBusy) h += `<div class="empty-chat">${esc(aiName())}에게 첫 메시지를 보내 보세요</div>`;
+    h += rowsHTML(all.slice(start), retryTarget());
+    if (aiBusy) h += typingHTML();
+    chatList.innerHTML = h;
+    loadImages(chatList);
+    if (toBottom || near) { chatScroll.scrollTop = chatScroll.scrollHeight; stick = true; }
+  }
+  chatScroll.addEventListener('scroll', () => {
+    stick = chatScroll.scrollHeight - chatScroll.scrollTop - chatScroll.clientHeight < 140;
+    if (chatScroll.scrollTop < 80 && store.chat.length > renderCount) {
+      const ph = chatScroll.scrollHeight, pt = chatScroll.scrollTop;
+      renderCount += 200;
+      renderChat();
+      chatScroll.scrollTop = chatScroll.scrollHeight - ph + pt;
+    }
+  }, { passive: true });
+
+  // ---- 보내기
+  function updateSendBtn() { sendBtn.disabled = !input.value.trim(); }
+  input.addEventListener('input', () => { autoSize(input, 132); updateSendBtn(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && isPC && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); sendText(); }
+  });
+  sendBtn.addEventListener('pointerdown', e => e.preventDefault());   // 폰에서 키보드가 내려가지 않게
+  sendBtn.onclick = () => { const f = document.activeElement === input; sendText(); if (f) input.focus(); };
+
+  async function sendText() {
+    const text = input.value.replace(/\s+$/, '');
+    if (!text.trim() || !loaded) return;
+    input.value = ''; autoSize(input, 132); updateSendBtn();
+    await sendMsg({ id: uid('m'), from: 'me', text, at: stamp() }, () => {
+      input.value = text + (input.value ? '\n' + input.value : ''); autoSize(input, 132); updateSendBtn();
+    });
+  }
+  async function sendMsg(m, restore) {
+    store.chat.push(Object.assign({ _pending: true }, m));
+    renderChat(true);
+    const p = saveChat(d => { if (!d.chat.some(x => x.id === m.id)) d.chat.push(m); }, '메시지');
+    lastSave = p.catch(() => {});
+    try {
+      const d = await p;
+      const loc = store.chat.find(x => x.id === m.id);
+      if (loc) delete loc._pending;
+      setStore(d);
+    } catch (e) {
+      store.chat = store.chat.filter(x => x.id !== m.id);
+      renderChat();
+      if (restore) restore();
+      fail(e, '보내지 못했어요');
+      return;
+    }
+    if (oocOnly(m)) { renderChat(); toast('다음 답부터 반영돼요'); return; }
+    scheduleAI();
+  }
+  function scheduleAI() {
+    clearTimeout(sendTimer);
+    sendTimer = setTimeout(() => { sendTimer = null; runChat(); }, 4000);   // 마지막으로 보낸 뒤 4초
+    renderChat();
+  }
+  async function runChat() {
+    clearTimeout(sendTimer); sendTimer = null;
+    if (aiBusy) { again = true; return; }
+    aiBusy = true; renderChat();
+    try {
+      do {
+        again = false;
+        await lastSave;
+        const old = store.updated_at;
+        const r = await runAI('chat');
+        if (await afterRun(r)) setStore(await Core.reloadUntilChanged(CHAT, blankChat(), old));
+        else again = false;
+        renderChat();
+      } while (again);
+    } catch (e) { fail(e, '답장을 못 받았어요'); }
+    aiBusy = false;
+    renderChat(); refreshMemoryCard();
+  }
+
+  // ---- 사진 보내기
+  $('#photoBtn').onclick = () => $('#photoInput').click();
+  $('#photoInput').onchange = async () => {
+    const f = $('#photoInput').files[0];
+    $('#photoInput').value = '';
+    if (!f || !loaded) return;
+    const id = uid('m'), at = stamp(), local = URL.createObjectURL(f);
+    let land = false;
+    try { const b = await createImageBitmap(f); land = b.width > b.height; if (b.close) b.close(); } catch (e) {}
+    store.chat.push({ id, from: 'me', text: '', img: 'uploading', land, at, _pending: true, _localUrl: local });
+    renderChat(true);
+    let up;
+    try { up = await Core.uploadImage(f, 'chat'); }
+    catch (e) {
+      store.chat = store.chat.filter(x => x.id !== id); renderChat();
+      fail(e, '사진을 올리지 못했어요');
+      return;
+    }
+    store.chat = store.chat.filter(x => x.id !== id);
+    imgReady[up.path] = up.url;
+    await sendMsg({ id, from: 'me', text: '', img: up.path, land: up.land, at });
+  };
+
+  // ---- 말풍선 누르기
+  let lastTap = { id: '', t: 0 };
+  chatList.addEventListener('click', e => {
+    if (e.target.closest('[data-retry]')) { runChat(); return; }
+    const ph = e.target.closest('.photo[data-path]');
+    if (ph) { showViewer(imgReady[ph.dataset.path] || (ph.querySelector('img') || {}).src); return; }
+    const chip = e.target.closest('.ooc-chip');
+    if (chip) {                                  // 두 번 누르면 원문 수정
+      const now = Date.now();
+      if (lastTap.id === chip.dataset.id && now - lastTap.t < 400) { lastTap = { id: '', t: 0 }; editMsg(chip.dataset.id); }
+      else lastTap = { id: chip.dataset.id, t: now };
+    }
+  });
+  onLongPress(chatList, '.msg', el => msgMenu(el.dataset.id));
+
+  function msgMenu(id) {
+    const m = store.chat.find(x => x.id === id);
+    if (!m || m._pending) return;
+    const vis = stripOOC(m.text);
+    const items = [
+      { ic: m.fav ? '♡' : '♥', label: m.fav ? '하트 빼기' : '하트', fn: () => toggleFav(id) },
+      { ic: '✎', label: '수정', fn: () => editMsg(id) }
+    ];
+    if (m.text) items.push({ ic: '⧉', label: '복사', fn: () => copy(vis || m.text) });
+    items.push({ ic: '🗑', label: '삭제', danger: true, fn: () => delMsg(id) });
+    sheet(vis || (m.img ? '사진' : 'OOC: ' + String(m.text || '').replace(/\s+/g, ' ')), items);
+  }
+  async function patchMsg(id, fn, message) {
+    try { setStore(await saveChat(d => { const x = d.chat.find(y => y.id === id); if (x) fn(x); }, message)); renderChat(); return true; }
+    catch (e) { fail(e, '저장하지 못했어요'); return false; }
+  }
+  async function toggleFav(id) {
+    const m = store.chat.find(x => x.id === id);
+    if (!m) return;
+    const want = !m.fav;
+    if (want) m.fav = true; else delete m.fav;
+    renderChat();
+    const ok = await patchMsg(id, x => { if (want) x.fav = true; else delete x.fav; }, '하트');
+    if (!ok) { const r = store.chat.find(x => x.id === id); if (r) { if (want) delete r.fav; else r.fav = true; } renderChat(); }
+  }
+  async function editMsg(id) {
+    const m = store.chat.find(x => x.id === id);
+    if (!m) return;
+    const v = await editText('메시지 수정', m.text || '');
+    if (v === null || v === (m.text || '')) return;
+    if (!v.trim() && !m.img) { toast('내용이 비어 있어요. 지우려면 삭제를 눌러 주세요'); return; }
+    if (await patchMsg(id, x => { x.text = v; }, '수정')) toast('고쳤어요');
+  }
+  async function delMsg(id) {
+    if (!(await ask('메시지 삭제', '이 말풍선을 지울까요?', '삭제', true))) return;
+    try { setStore(await saveChat(d => { d.chat = d.chat.filter(x => x.id !== id); }, '삭제')); renderChat(); }
+    catch (e) { fail(e, '지우지 못했어요'); }
+  }
+
+  // ---- 위 막대: 검색 · 하트 · 새로 고침
+  function resultHTML(m, q) {
+    const t = stripOOC(m.text) || (m.img ? '📷 사진' : '');
+    let txt = t;
+    if (q) {
+      const j = t.toLowerCase().indexOf(q.toLowerCase());
+      if (j > 40) txt = '…' + t.slice(j - 30);
+    }
+    return `<button class="result" data-jump="${esc(m.id)}"><div class="rm"><span>${esc(who(m))}</span><span>${shortDay(m.at)} ${hm(m.at)}</span></div>`
+      + `<div class="rt">${hl(txt, q)}</div></button>`;
+  }
+  function hl(text, q) {
+    if (!q) return esc(text);
+    const lo = text.toLowerCase(), ql = q.toLowerCase();
+    let out = '', i = 0, j;
+    while ((j = lo.indexOf(ql, i)) >= 0) { out += esc(text.slice(i, j)) + '<mark>' + esc(text.slice(j, j + q.length)) + '</mark>'; i = j + q.length; }
+    return out + esc(text.slice(i));
+  }
+  $('#searchBtn').onclick = () => {
+    openPanel({ title: '검색', tools: '<input class="field" id="searchInput" type="search" placeholder="찾을 말" enterkeyhint="search" autocomplete="off">',
+      body: '<div class="empty">찾을 말을 입력해 주세요</div>' });
+    const si = $('#searchInput');
+    si.oninput = () => {
+      const q = si.value.trim();
+      if (!q) { $('#panelBody').innerHTML = '<div class="empty">찾을 말을 입력해 주세요</div>'; return; }
+      const res = store.chat.filter(m => stripOOC(m.text).toLowerCase().includes(q.toLowerCase())).reverse().slice(0, 150);
+      $('#panelBody').innerHTML = res.length ? res.map(m => resultHTML(m, q)).join('') : '<div class="empty">찾는 말이 없어요</div>';
+    };
+    setTimeout(() => si.focus(), 60);
+  };
+  $('#favBtn').onclick = () => {
+    const list = store.chat.filter(m => m.fav).reverse();
+    openPanel({ title: '하트 모아 보기',
+      body: list.length ? list.map(m => resultHTML(m, '')).join('') : '<div class="empty">아직 하트한 말풍선이 없어요.<br>말풍선을 꾹 누르면 하트할 수 있어요.</div>' });
+  };
+  $('#panelBody').addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]');
+    if (j) { jumpTo(j.dataset.jump); return; }
+    const ph = e.target.closest('.photo[data-path]');
+    if (ph) showViewer(imgReady[ph.dataset.path] || (ph.querySelector('img') || {}).src);
+  });
+  function jumpTo(id) {
+    closePanel();
+    switchTab('Chat');
+    const idx = store.chat.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    const need = store.chat.length - idx;
+    if (need > renderCount) renderCount = need + 20;
+    renderChat();
+    const el = chatList.querySelector(`.msg[data-id="${id}"]`);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center' });
+    stick = false;
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+  $('#refreshBtn').onclick = async () => {
+    const b = $('#refreshBtn');
+    if (b.classList.contains('spin')) return;
+    b.classList.add('spin');
+    await loadAll(false);
+    b.classList.remove('spin');
+  };
+  let lastVis = 0;
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || !loaded || $('#app').hidden || aiBusy) return;
+    if (Date.now() - lastVis < 3000) return;
+    lastVis = Date.now();
+    try { setStore((await Core.readJSON(CHAT, null)).data); renderChat(); renderLetters(); refreshMemoryCard(); }
+    catch (e) { fail(e); }
+  });
+
+  // ================================================================ 편지
+  let letterBusy = '', openLetterDate = null, footKey = '';
+  const replyBusy = {};
+
+  function renderLetters() {
+    const today = letterDay(), L = store.letters || {};
+    let top = '';
+    if (letterBusy && letterBusy === today && !L[today]) {
+      top = '<div class="card today-card"><div class="env">✉️</div><span class="writing"><span class="spinner"></span>편지 쓰는 중… (1~2분)</span></div>';
+    } else if (!L[today]) {
+      top = `<div class="card today-card"><div class="env">✉️</div><p>오늘 나눈 이야기로 ${esc(josa(aiName(), '이/가'))} 편지를 써 줘요</p>`
+        + `<button class="btn primary" id="getLetter"${letterBusy ? ' disabled' : ''}>오늘 편지 받기</button></div>`;
+    }
+    $('#letterToday').innerHTML = top;
+    const gb = $('#getLetter');
+    if (gb) gb.onclick = () => requestLetter(today, false);
+    const days = Object.keys(L).sort().reverse();
+    $('#letterList').innerHTML = days.length ? days.map(d => {
+      const lt = L[d], n = (lt.replies || []).length;
+      return `<button class="letter-item" data-date="${esc(d)}"><div class="d">${dayLabel(d)}<small>${letterBusy === d ? '다시 쓰는 중…' : n ? '답장 ' + n : ''}</small></div>`
+        + `<div class="pv">${esc(String(lt.body || '').slice(0, 120))}</div></button>`;
+    }).join('') : (top ? '' : '<div class="empty">아직 받은 편지가 없어요</div>');
+  }
+  $('#letterList').addEventListener('click', e => { const it = e.target.closest('.letter-item'); if (it) openLetter(it.dataset.date); });
+  onLongPress($('#letterList'), '.letter-item', el => letterMenu(el.dataset.date));
+  onLongPress($('#panelBody'), '[data-letter]', el => letterMenu(el.dataset.letter));
+
+  async function requestLetter(date, force) {
+    if (letterBusy) return;
+    letterBusy = date;
+    renderLetters(); if (openLetterDate === date) renderLetterPanel();
+    try {
+      const old = store.updated_at;
+      const r = await runAI('letter', force ? { date, force: 'true' } : undefined);
+      if (await afterRun(r, '편지를 못 받았어요. GitHub → Actions → ai 기록을 확인해 주세요')) {
+        setStore(await Core.reloadUntilChanged(CHAT, blankChat(), old));
+        if (curTab !== 'Letters') $('#letterDot').hidden = false;
+        else if ($('#panel').hidden && store.letters[date]) { letterBusy = ''; openLetter(date); }
+      }
+    } catch (e) { fail(e, '편지를 못 받았어요'); }
+    letterBusy = '';
+    renderLetters(); renderChat(); refreshMemoryCard();
+    if (openLetterDate) renderLetterPanel();
+  }
+
+  function openLetter(date) {
+    openLetterDate = date; footKey = '';
+    openPanel({ title: '편지', body: '', onClose: () => { openLetterDate = null; footKey = ''; } });
+    renderLetterPanel(false);
+  }
+  function renderLetterPanel(toEnd) {
+    const date = openLetterDate;
+    const lt = date && store.letters[date];
+    if (!lt) { if (!$('#panel').hidden && date) closePanel(); return; }
+    const reps = lt.replies || [];
+    const aiCount = reps.filter(r => r.from === 'ai').length;
+    const max = +(cfg.max_letter_replies || DEF.max_letter_replies);
+    const busy = !!replyBusy[date];
+    const body = $('#panelBody');
+    const atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+    body.innerHTML = (letterBusy === date ? '<div class="thread-note"><span class="writing"><span class="spinner"></span>편지를 다시 쓰는 중… (1~2분)</span></div>' : '')
+      + `<div class="paper" data-letter="${esc(date)}"><div class="pdate">${dayLabel(date)}</div><div class="pbody">${linkify(lt.body)}</div></div>`
+      + '<div class="thread">' + reps.map(r => `<div class="reply ${r.from === 'me' ? 'me' : 'ai'}"><span class="rw">${esc(who(r))} · ${hm(r.at)}</span>${linkify(r.text)}</div>`).join('')
+      + (busy ? '<div class="reply ai"><span class="typing"><i></i><i></i><i></i></span></div>' : '')
+      + (!busy && reps.length && reps[reps.length - 1].from === 'me' && aiCount < max
+        ? '<div class="thread-note"><button class="btn small" id="replyRetry">답글 다시 요청</button></div>' : '')
+      + '</div>';
+    const rr = $('#replyRetry');
+    if (rr) rr.onclick = () => requestReply(date);
+    // 아래 입력칸 (쓰던 글은 지키기)
+    const can = aiCount < max;
+    const key = `${date}|${can}|${busy}|${letterBusy === date}`;
+    if (key !== footKey) {
+      const prevVal = ($('#replyInput') || {}).value || '';
+      footKey = key;
+      $('#panelFoot').innerHTML = can
+        ? `<div class="composer"><textarea id="replyInput" rows="1" placeholder="답장 쓰기"></textarea>
+           <button class="send-btn" id="replySend" aria-label="보내기" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>`
+        : '<div class="thread-note" style="padding-bottom:calc(12px + env(safe-area-inset-bottom))">이 편지에는 답글을 더 받을 수 없어요</div>';
+      const ri = $('#replyInput'), rs = $('#replySend');
+      if (ri) {
+        ri.value = prevVal;
+        const upd = () => { rs.disabled = !ri.value.trim() || busy || letterBusy === date; };
+        ri.oninput = () => { autoSize(ri, 132); upd(); };
+        ri.onkeydown = e => { if (e.key === 'Enter' && isPC && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); if (!rs.disabled) sendReply(); } };
+        rs.addEventListener('pointerdown', e => e.preventDefault());
+        rs.onclick = sendReply;
+        autoSize(ri, 132); upd();
+      }
+    }
+    if (toEnd || atEnd) body.scrollTop = body.scrollHeight;
+  }
+  async function sendReply() {
+    const ri = $('#replyInput'), date = openLetterDate;
+    const v = ri.value.trim();
+    if (!v || !date) return;
+    const item = { id: uid('r'), from: 'me', text: v, at: stamp() };
+    ri.value = ''; autoSize(ri, 132); $('#replySend').disabled = true;
+    try {
+      setStore(await saveChat(d => {
+        const lt = d.letters[date];
+        if (!lt) throw new Error('그 편지가 없어요');
+        lt.replies = lt.replies || [];
+        if (!lt.replies.some(x => x.id === item.id)) lt.replies.push(item);
+      }, '편지 답장'));
+    } catch (e) { if ($('#replyInput')) $('#replyInput').value = v; fail(e, '저장하지 못했어요'); return; }
+    renderLetterPanel(true);
+    requestReply(date);
+  }
+  async function requestReply(date) {
+    if (replyBusy[date]) return;
+    replyBusy[date] = true;
+    if (openLetterDate === date) renderLetterPanel(true);
+    try {
+      const old = store.updated_at;
+      const r = await runAI('reply', { date });
+      if (await afterRun(r, '답글을 못 받았어요. GitHub → Actions → ai 기록을 확인해 주세요')) setStore(await Core.reloadUntilChanged(CHAT, blankChat(), old));
+    } catch (e) { fail(e, '답글을 못 받았어요'); }
+    delete replyBusy[date];
+    renderLetters();
+    if (openLetterDate === date) renderLetterPanel(true);
+  }
+  function letterMenu(date) {
+    const lt = store.letters[date];
+    if (!lt) return;
+    sheet(dayLabel(date) + ' 편지', [
+      { ic: '↻', label: '다시 쓰기', fn: async () => {
+        if (letterBusy) { toast('편지를 쓰는 중이에요'); return; }
+        if (await ask('편지 다시 쓰기', '이 편지를 새로 써요. 지금 편지와 답장은 사라져요.', '다시 쓰기')) requestLetter(date, true);
+      } },
+      { ic: '⧉', label: '복사', fn: () => copy(lt.body) },
+      { ic: '🗑', label: '삭제', danger: true, fn: async () => {
+        if (!(await ask('편지 삭제', dayLabel(date) + ' 편지를 지울까요? 답장도 함께 지워져요.', '삭제', true))) return;
+        try {
+          setStore(await saveChat(d => { delete d.letters[date]; }, '편지 삭제'));
+          if (openLetterDate === date) closePanel();
+          renderLetters();
+        } catch (e) { fail(e, '지우지 못했어요'); }
+      } }
+    ]);
+  }
+
+  // ================================================================ 설정
+  const PROMPTS = [
+    ['character', '캐릭터 프롬프트', '성격 · 관계 · 말투 · 배경 등 전부 통째로', '여기에 캐릭터 프롬프트를 붙여 넣으세요.', 'big'],
+    ['user', '나에 대해', '{user}에 대해 알아 두면 좋은 것 (선택)', '예: 하는 일, 좋아하는 것, 요즘 신경 쓰는 일…'],
+    ['examples', '말투 예시', '이런 식으로 말한다는 예시 (선택)', '예: {user}: 뭐 해? / {ai}: 방금 일어났어'],
+    ['rules', '절대 규칙', '어떤 경우에도 지킬 것 (선택)', '예: 존댓말 쓰지 않기'],
+    ['chat', '메시지 쓰는 법', '답장 말풍선을 어떻게 쓸지', '짧은 말풍선 1~3개. 메신저처럼 자연스럽게.'],
+    ['letter', '편지 쓰는 법', '하루 한 통 편지', '손편지. 500~900자. 오늘 나눈 이야기를 떠올리며.'],
+    ['reply', '답글 쓰는 법', '편지에 단 내 답장에 붙는 답글', '짧은 추신. 2~5문장.'],
+    ['photo', '사진 규칙', "AI가 가끔 보내는 (사진: 설명) 카드. 아예 안 보내게 하려면 '사진은 보내지 마.'", PHOTO_RULE]
+  ];
+  const THINK = [['off', '끄기'], ['low', '낮음'], ['medium', '보통'], ['high', '높음']];
+  const S = { cur: {}, orig: {}, types: {} };
+
+  function cfgVal(path) {
+    let v = cfg;
+    for (const k of path.split('.')) v = v == null ? undefined : v[k];
+    return v;
+  }
+  function defaultFor(path) {
+    if (path.startsWith('think.')) return DEF.think;
+    if (path.startsWith('prompt.') || path.startsWith('models.') || path === 'ai_photo') return '';
+    return DEF[path] === undefined ? '' : DEF[path];
+  }
+  function initialVal(path, t) {
+    let v = cfgVal(path);
+    if (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)) v = defaultFor(path);
+    if (t === 'lines') return Array.isArray(v) ? v.join('\n') : String(v || '');
+    if (t === 'bool') return !!v;
+    return String(v);
+  }
+  function toStore(k, v) {
+    const t = S.types[k];
+    if (t === 'lines') return String(v).split('\n').map(x => x.trim()).filter(Boolean);
+    if (t === 'num') return v === '' ? null : Number(v);
+    if (t === 'bool') return !!v;
+    return v;
+  }
+  function setPath(o, path, v) {
+    const ks = path.split('.');
+    let cur = o;
+    for (let i = 0; i < ks.length - 1; i++) { if (!cur[ks[i]] || typeof cur[ks[i]] !== 'object') cur[ks[i]] = {}; cur = cur[ks[i]]; }
+    cur[ks[ks.length - 1]] = v;
+  }
+  function dirtyKeys() {
+    return Object.keys(S.orig).filter(k => S.cur[k] !== S.orig[k] || (!cfgExists && S.cur[k] !== '' && S.cur[k] !== false));
+  }
+  function updateSaveBar() { $('#saveBar').hidden = !dirtyKeys().length; }
+
+  const fieldNum = (k, label, desc, min, max, step) => `<div><label class="label">${esc(label)}${desc ? `<span class="desc">${esc(desc)}</span>` : ''}</label>`
+    + `<input class="field" type="number" inputmode="${step ? 'decimal' : 'numeric'}" data-k="${k}" data-t="num" min="${min}" max="${max}" step="${step || 1}" placeholder="${esc(String(DEF[k]))}"></div>`;
+  const seg = k => `<div class="seg" data-k="${k}" data-t="seg">${THINK.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`;
+
+  function settingsHTML() {
+    const devTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
+    const tok = Core.token();
+    return `
+<div class="card">
+  <h3 class="card-title">프로필</h3>
+  <div class="profile-row">
+    <span class="avatar big" id="setAvatar"></span>
+    <div><button class="btn small" id="avatarPick">프사 바꾸기</button>
+      <input type="file" id="avatarInput" accept="image/*" hidden>
+      <p class="hint" style="margin:6px 0 0">대화방에 보이는 ${esc(aiName())}의 사진</p></div>
+  </div>
+  <div class="grid2">
+    <div><label class="label">AI 이름</label><input class="field" data-k="ai_name" data-t="text" autocomplete="off"></div>
+    <div><label class="label">나를 부를 이름</label><input class="field" data-k="user_name" data-t="text" autocomplete="off"></div>
+  </div>
+  <label class="label">시간대<span class="desc">이 기기 시간대와 같아야 해요${devTz ? ` (이 기기: ${esc(devTz)})` : ''}</span></label>
+  <input class="field" data-k="timezone" data-t="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <p class="hint warn" id="tzWarn" hidden>이 기기 시간대(${esc(devTz)})와 달라요. 메시지 순서가 꼬일 수 있어요.</p>
+</div>
+
+<div class="card">
+  <h3 class="card-title">프롬프트</h3>
+  <p class="card-sub">어느 칸에서든 <code>{ai}</code> <code>{user}</code>는 이름으로 바뀌어요. <code>{user}이(가)</code>처럼 쓰면 조사도 맞춰져요.</p>
+  ${PROMPTS.map(([k, label, desc, ph, big]) => `<label class="label">${esc(label)}<span class="desc">${esc(desc)}</span></label>
+    <textarea class="field" data-k="prompt.${k}" data-t="text" rows="${big ? 8 : 3}" placeholder="${esc(ph)}"></textarea>
+    <div class="count" data-count="prompt.${k}"></div>`).join('')}
+</div>
+
+<div class="card">
+  <h3 class="card-title">AI</h3>
+  <p class="card-sub">Google AI Studio의 모델 목록에서 이름을 복사해 넣으세요. 한 줄에 하나, 위에서부터 시도해요.</p>
+  <label class="label">편지용 모델<span class="desc">편지에 써요. 비우면 메시지용 모델을 써요.</span></label>
+  <textarea class="field mono" data-k="models.main" data-t="lines" rows="2" placeholder="예: gemini-3.7-flash" autocapitalize="off" spellcheck="false"></textarea>
+  <label class="label">메시지용 모델<span class="desc">답장 · 편지 답글 · 기억 정리에 써요.</span></label>
+  <textarea class="field mono" data-k="models.light" data-t="lines" rows="2" placeholder="예: gemini-3.5-flash" autocapitalize="off" spellcheck="false"></textarea>
+
+  <label class="label">생각 단계 · 메시지<span class="desc">높을수록 깊지만 느리고 무료 한도를 빨리 써요</span></label>
+  ${seg('think.chat')}
+  <label class="label">생각 단계 · 편지</label>
+  ${seg('think.letter')}
+
+  <label class="label">창의성 <span class="range-val" id="tempVal"></span><span class="desc">낮으면 차분하고, 높으면 엉뚱해요 (0~2, 기본 0.95)</span></label>
+  <input type="range" min="0" max="2" step="0.05" data-k="temperature" data-t="num">
+
+  <div class="row-line" style="margin:6px 0 4px">
+    <label class="label" style="margin:0">한 문장씩 끊기<span class="desc">말풍선 하나에 한 문장</span></label>
+    <button type="button" class="switch" data-k="one_sentence" data-t="bool" aria-label="한 문장씩 끊기"></button>
+  </div>
+  <div class="grid2">
+    ${fieldNum('max_bubbles', '말풍선 최대', '답장 한 번에 (1~8)', 1, 8)}
+    ${fieldNum('max_chat_replies_per_day', '하루 답장 한도', '넘으면 답장 안 함', 1, 999)}
+    ${fieldNum('max_letter_replies', '편지 답글 한도', '편지 한 통에', 0, 50)}
+    ${fieldNum('memory_every', '기억 정리 주기', '메시지 N개마다', 5, 500)}
+    ${fieldNum('memory_chars', '기억 길이', '글자 수', 100, 5000)}
+    ${fieldNum('history', '읽을 대화', '최근 N개', 4, 200)}
+    ${fieldNum('history_days', '읽을 대화 기간', '최근 N일', 0.5, 30, 0.5)}
+  </div>
+</div>
+
+<div class="card" id="memCard">
+  <h3 class="card-title">기억</h3>
+  <p class="card-sub">${esc(josa(aiName(), '이/가'))} 대화할 때 참고하는 메모예요. 직접 고칠 수 있어요.</p>
+  <textarea class="field" id="memText" rows="6" placeholder="아직 정리된 기억이 없어요"></textarea>
+  <div class="row-line"><span class="hint" id="memNext"></span><button class="btn small primary" id="memSave" hidden>기억 저장</button></div>
+  <button class="btn wide" id="memRun">지금 다시 정리</button>
+  <details class="fold" id="memLog"><summary>지난 기억</summary><div id="memLogList"></div></details>
+</div>
+
+<div class="card">
+  <h3 class="card-title">보관함</h3>
+  <p class="card-sub">채팅창에는 90일만 남고, 지난달까지의 대화는 달마다 따로 보관돼요.</p>
+  <button class="btn wide" id="archiveBtn">월별 대화 보기</button>
+</div>
+
+<div class="card">
+  <h3 class="card-title">이 기기</h3>
+  <label class="label">저장소</label>
+  <div class="mask" style="cursor:default">${esc(Core.repo())}</div>
+  <label class="label">GitHub 토큰</label>
+  <div class="mask" style="cursor:default">${tok ? esc(tok.slice(0, 11) + '…' + tok.slice(-4)) : '(없음)'}</div>
+  <div class="btn-row"><button class="btn small" id="tokChange">바꾸기</button><button class="btn small danger" id="tokClear">지우기</button></div>
+  <label class="label">열쇠<span class="desc">다른 기기에서도 같은 열쇠를 넣어야 해요</span></label>
+  <div class="mask" id="keyMask">●●●●●●●●●●●●  (눌러서 보기)</div>
+  <div class="btn-row"><button class="btn small" id="keyCopy">복사</button><button class="btn small" id="keyChange">바꾸기</button></div>
+  <a class="link" href="https://github.com/${esc(Core.repo())}/actions" target="_blank" rel="noopener noreferrer">Actions 기록 열기 ↗</a>
+</div>`;
+  }
+
+  function setEl(el, v) {
+    const t = el.dataset.t;
+    if (t === 'bool') el.classList.toggle('on', !!v);
+    else if (t === 'seg') el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    else el.value = v;
+    afterField(el);
+  }
+  function getEl(el) {
+    const t = el.dataset.t;
+    if (t === 'bool') return el.classList.contains('on');
+    if (t === 'seg') { const b = el.querySelector('button.on'); return b ? b.dataset.v : ''; }
+    return el.value;
+  }
+  function afterField(el) {
+    const k = el.dataset.k;
+    if (el.tagName === 'TEXTAREA') autoSize(el, k === 'prompt.character' ? 520 : 360);
+    const c = document.querySelector(`[data-count="${k}"]`);
+    if (c) c.textContent = el.value.length ? el.value.length.toLocaleString() + '자' : '';
+    if (k === 'temperature') $('#tempVal').textContent = Number(el.value).toFixed(2);
+    if (k === 'timezone') {
+      const devTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      $('#tzWarn').hidden = !devTz || !el.value.trim() || el.value.trim() === devTz;
+    }
+  }
+
+  function renderSettings() {
+    const box = $('#settingsBody');
+    box.innerHTML = settingsHTML();
+    S.cur = {}; S.orig = {}; S.types = {};
+    box.querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k, t = el.dataset.t;
+      S.types[k] = t;
+      S.orig[k] = initialVal(k, t);
+      setEl(el, S.orig[k]);
+    });
+    S.types.ai_photo = 'text'; S.orig.ai_photo = cfg.ai_photo || '';
+    S.cur = Object.assign({}, S.orig);
+    paintAvatar($('#setAvatar'));
+    // 칸 고치기
+    box.oninput = e => {
+      const el = e.target.closest('[data-k]');
+      if (!el) return;
+      S.cur[el.dataset.k] = getEl(el);
+      afterField(el); updateSaveBar();
+    };
+    box.onclick = e => {
+      const sw = e.target.closest('.switch[data-k]');
+      if (sw) { sw.classList.toggle('on'); S.cur[sw.dataset.k] = getEl(sw); updateSaveBar(); return; }
+      const sb = e.target.closest('.seg[data-k] button');
+      if (sb) { const sg = sb.parentNode; setEl(sg, sb.dataset.v); S.cur[sg.dataset.k] = sb.dataset.v; updateSaveBar(); }
+    };
+    // 프사
+    $('#avatarPick').onclick = () => $('#avatarInput').click();
+    $('#avatarInput').onchange = async () => {
+      const f = $('#avatarInput').files[0];
+      $('#avatarInput').value = '';
+      if (!f) return;
+      const b = $('#avatarPick'); b.disabled = true; b.textContent = '올리는 중…';
+      try {
+        const up = await Core.uploadImage(f, 'profile');
+        imgReady[up.path] = up.url;
+        S.cur.ai_photo = up.path;
+        paintAvatar($('#setAvatar'), up.url);
+        updateSaveBar();
+        toast('아래 저장을 눌러야 바뀌어요');
+      } catch (e) { fail(e, '사진을 올리지 못했어요'); }
+      b.disabled = false; b.textContent = '프사 바꾸기';
+    };
+    // 기억
+    const mt = $('#memText');
+    mt.oninput = () => { autoSize(mt, 420); $('#memSave').hidden = mt.value === (store.memory.summary || ''); };
+    $('#memSave').onclick = saveMemory;
+    $('#memRun').onclick = runMemory;
+    // 보관함 · 이 기기
+    $('#archiveBtn').onclick = openArchive;
+    $('#tokChange').onclick = changeToken;
+    $('#tokClear').onclick = async () => {
+      if (!(await ask('토큰 지우기', '이 기기에서 토큰을 지우면 다시 넣기 전까지 메신저를 쓸 수 없어요.', '지우기', true))) return;
+      Core.token(''); openSetup();
+    };
+    let shown = false;
+    $('#keyMask').onclick = () => {
+      shown = !shown;
+      $('#keyMask').textContent = shown ? Core.keyText() : '●●●●●●●●●●●●  (눌러서 보기)';
+    };
+    $('#keyCopy').onclick = () => copy(Core.keyText());
+    $('#keyChange').onclick = changeKey;
+    updateSaveBar();
+    refreshMemoryCard(true);
+  }
+  $('#revertBtn').onclick = () => { renderSettings(); toast('되돌렸어요'); };
+  $('#saveBtn').onclick = async () => {
+    const keys = dirtyKeys();
+    if (!keys.length) return;
+    const changes = {};
+    keys.forEach(k => { changes[k] = toStore(k, S.cur[k]); });
+    if (changes.temperature != null && (isNaN(changes.temperature) || changes.temperature < 0 || changes.temperature > 2)) { toast('창의성은 0~2 사이로 넣어 주세요'); return; }
+    if (changes.max_bubbles != null && (changes.max_bubbles < 1 || changes.max_bubbles > 8)) { toast('말풍선 최대는 1~8개예요'); return; }
+    const btn = $('#saveBtn'); btn.disabled = true; btn.textContent = '저장하는 중…';
+    try {
+      cfg = await Core.modifyJSON(CONFIG, {}, d => { Object.keys(changes).forEach(k => setPath(d, k, changes[k])); }, '설정');
+      cfgExists = true;
+      toast('저장했어요');
+      await applyProfile();
+      renderSettings(); renderChat(); renderLetters();
+    } catch (e) { fail(e, '저장하지 못했어요'); }
+    btn.disabled = false; btn.textContent = '저장';
+  };
+
+  let memBusy = false;
+  function refreshMemoryCard(force) {
+    const mt = $('#memText');
+    if (!mt) return;
+    const mem = store.memory || {};
+    const editing = !$('#memSave').hidden || document.activeElement === mt;
+    if (force || !editing) { mt.value = mem.summary || ''; autoSize(mt, 420); $('#memSave').hidden = true; }
+    const up = mem.upto || '';
+    const n = store.chat.filter(m => m.at > up && !m._pending && !oocOnly(m)).length;
+    const every = +(cfg.memory_every || DEF.memory_every);
+    $('#memNext').textContent = `다음 정리까지 메시지 ${Math.max(0, every - n)}개`;
+    const rb = $('#memRun');
+    rb.disabled = memBusy;
+    rb.innerHTML = memBusy ? '<span class="spinner"></span> 정리하는 중…' : '지금 다시 정리';
+    const log = (store.memory_log || []).slice().reverse();
+    $('#memLog').querySelector('summary').textContent = `지난 기억 (${log.length})`;
+    $('#memLogList').innerHTML = log.length
+      ? log.map(x => `<div class="log-item"><span class="when">${x.at ? shortDay(x.at) + ' ' + hm(x.at) : ''}</span>${esc(x.summary)}</div>`).join('')
+      : '<p class="hint">아직 없어요</p>';
+  }
+  async function saveMemory() {
+    const v = $('#memText').value;
+    const b = $('#memSave'); b.disabled = true;
+    try {
+      setStore(await saveChat(d => { d.memory = Object.assign({}, d.memory || {}, { summary: v, edited: true }); }, '기억 수정'));
+      toast('기억을 저장했어요');
+      refreshMemoryCard(true);
+    } catch (e) { fail(e, '저장하지 못했어요'); }
+    b.disabled = false;
+  }
+  async function runMemory() {
+    if (memBusy) return;
+    if (!$('#memSave').hidden) await saveMemory();
+    memBusy = true; refreshMemoryCard();
+    try {
+      const old = store.updated_at;
+      const r = await runAI('memory');
+      if (await afterRun(r, '기억을 정리하지 못했어요. GitHub → Actions → ai 기록을 확인해 주세요')) {
+        setStore(await Core.reloadUntilChanged(CHAT, blankChat(), old));
+        toast('기억을 다시 정리했어요');
+      }
+    } catch (e) { fail(e, '기억을 정리하지 못했어요'); }
+    memBusy = false;
+    refreshMemoryCard(true);
+  }
+
+  async function changeToken() {
+    const v = await editText('GitHub 토큰 바꾸기', '', { desc: '새로 만든 토큰을 붙여 넣으세요. (Contents · Actions 읽기/쓰기)', mono: true, ok: '바꾸기' });
+    if (!v || !v.trim()) return;
+    const old = Core.token();
+    Core.token(v.trim());
+    try { await Core.api(''); }
+    catch (e) { Core.token(old); toast('이 토큰으로는 저장소에 접근하지 못했어요', 3000); return; }
+    toast('토큰을 바꿨어요');
+    renderSettings();
+  }
+  async function changeKey() {
+    const v = await editText('열쇠 바꾸기', '', { desc: '저장소 Secret VAULT_KEY 와 같은 열쇠여야 해요. 다른 열쇠로는 대화를 열 수 없어요.', mono: true, ok: '바꾸기' });
+    if (!v || !v.replace(/\s+/g, '')) return;
+    const old = Core.keyText();
+    Core.keyText(v.replace(/\s+/g, ''));
+    try { await Core.readJSON(CONFIG, {}); }
+    catch (e) { Core.keyText(old); toast(e.code === 'badkey' ? '열쇠가 맞지 않아요' : '확인하지 못했어요', 3000); return; }
+    toast('열쇠를 바꿨어요');
+    loadAll(false);
+  }
+
+  // ---- 보관함
+  let archSeq = 0;
+  async function openArchive() {
+    const seq = ++archSeq;
+    openPanel({ title: '보관함', body: '<div class="empty">불러오는 중…</div>' });
+    let list = [];
+    try { list = await Core.api('/contents/data/archive?ref=main&t=' + Date.now()); }
+    catch (e) { if (e.status !== 404) { if (seq === archSeq) closePanel(); fail(e); return; } }
+    if (seq !== archSeq || $('#panel').hidden) return;
+    const months = (Array.isArray(list) ? list : []).map(f => f.name).filter(n => /^chat-\d{4}-\d{2}\.json$/.test(n))
+      .map(n => n.slice(5, 12)).sort().reverse();
+    $('#panelBody').innerHTML = months.length
+      ? '<div class="card" style="margin-top:6px">' + months.map(mo => `<button class="list-btn" data-month="${mo}"><span>${+mo.slice(0, 4)}년 ${+mo.slice(5)}월</span><span class="arrow">›</span></button>`).join('') + '</div>'
+      : '<div class="empty">아직 보관된 달이 없어요.<br>지난달까지의 대화가 여기로 모여요.</div>';
+    $('#panelBody').querySelectorAll('[data-month]').forEach(b => { b.onclick = () => openMonth(b.dataset.month); });
+  }
+  async function openMonth(mo) {
+    const seq = ++archSeq;
+    openPanel({ title: `${+mo.slice(0, 4)}년 ${+mo.slice(5)}월`, chatlike: true, body: '<div class="empty">불러오는 중…</div>', onClose: () => openArchive() });
+    let data;
+    try { data = (await Core.readJSON(`data/archive/chat-${mo}.json`, { chat: [] })).data; }
+    catch (e) { fail(e, '불러오지 못했어요'); return; }
+    if (seq !== archSeq || $('#panel').hidden) return;
+    const rows = (data.chat || []).slice().sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    const body = $('#panelBody');
+    body.innerHTML = rows.length ? '<div class="chat-list">' + rowsHTML(rows, null) + '</div>' : '<div class="empty">대화가 없어요</div>';
+    loadImages(body);
+  }
+
+  // ================================================================ 시작
+  fitViewport();
+  updateSendBtn();
+  if (!Core.token() || !Core.keyText()) openSetup();
+  else enterApp(false);
+})();
+</script>
+</body>
+</html>
