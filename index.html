@@ -162,6 +162,7 @@ body.kb .tabbar { display: none; }
 .row.first.ai .bubble.tail { border-top-left-radius: 4px; }
 .row.first.me .bubble.tail { border-top-right-radius: 4px; }
 .bubble a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bubble .tr { font-size: 13.5px; opacity: .55; }
 .bubble.pending { opacity: .6; }
 .bubble.flash, .photo.flash, .ooc-chip.flash { animation: flash 1.6s ease; }
 @keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px var(--heart); } 100% { box-shadow: 0 0 0 0 transparent; } }
@@ -754,6 +755,8 @@ body.kb .panel-foot .composer { padding-bottom: 7px; }
     }
     return out + esc(t.slice(last));
   }
+  // 번역 모드의 "(한국어 번역)" 줄만 작고 연하게
+  const trLines = h => h.split('\n').map(l => /^\s*\([^()]*\)\s*$/.test(l) ? `<span class="tr">${l}</span>` : l).join('\n');
   const stripOOC = t => String(t || '').replace(OOC_G, '').replace(/[ \t]{2,}/g, ' ').trim();
   const oocOnly = m => m.from === 'me' && !m.img && !stripOOC(m.text);
   function hm(at) {
@@ -1123,7 +1126,7 @@ body.kb .panel-foot .composer { padding-bottom: 7px; }
       const pm = !me && t.match(PHOTO_RE);
       body += pm
         ? `<div class="photo port photo-card msg" data-id="${esc(m.id)}"><span class="cam">📷</span><span class="cap">${esc(pm[1])}</span></div>`
-        : `<div class="bubble msg${first ? ' tail' : ''}${pend}" data-id="${esc(m.id)}">${linkify(t)}</div>`;
+        : `<div class="bubble msg${first ? ' tail' : ''}${pend}" data-id="${esc(m.id)}">${me ? linkify(t) : trLines(linkify(t))}</div>`;
     }
     if (!t && !m.img) body = `<div class="ooc-chip msg" data-id="${esc(m.id)}">OOC</div>`;
     const side = `<div class="side">${m.fav ? '<span class="heart">♥</span>' : ''}`
