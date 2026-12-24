@@ -729,11 +729,12 @@ body.kb .panel-foot .composer { padding-bottom: 7px; }
     ai_name: '제로', user_name: '헤일리', timezone: 'Asia/Seoul',
     temperature: 0.95, max_bubbles: 4, one_sentence: false, translate: false, max_chat_replies_per_day: 60, max_letter_replies: 5,
     memory_every: 40, memory_chars: 600, history: 30, history_days: 3, think: 'high',
-    'image.models': 'gemini-nano-banana-2.1\ngemini-3.1-flash-image', 'image.per_day': 5
+    'image.models': '@cf/black-forest-labs/flux-2-klein-9b\n@cf/black-forest-labs/flux-2-klein-4b', 'image.per_day': 5
   };
   const PHOTO_RULE = '- 아주 가끔(대화 여러 번에 한 번 정도), 상황에 어울릴 때만 사진을 보낼 수 있어. '
     + '그때는 말풍선 하나를 통째로 (사진: 무엇을 찍은 사진인지 짧은 설명) 형식으로 써. 괄호는 사진에만 써.';
   const IMG_ERR = {
+    cfkey: '사진을 못 만들었어요 · Cloudflare 계정 ID나 토큰을 확인해 주세요', cflimit: '사진을 못 만들었어요 · 오늘 무료 한도를 다 썼어요 (아침 9시에 다시 채워져요)',
     billing: '사진을 못 만들었어요 · API 키 결제 설정이나 한도를 확인해 주세요', blocked: '사진을 못 만들었어요 · 안전 필터에 걸렸어요',
     model: '사진을 못 만들었어요 · 사진용 모델 이름을 확인해 주세요', timeout: '사진을 못 만들었어요 · 시간이 너무 오래 걸렸어요', error: '사진을 못 만들었어요'
   };
@@ -1683,7 +1684,7 @@ body.kb .panel-foot .composer { padding-bottom: 7px; }
     <label class="label" style="margin:0">진짜 사진으로 보내기<span class="desc">끄면 예전처럼 설명 카드로 보여요</span></label>
     <button type="button" class="switch" data-k="image.on" data-t="bool" aria-label="진짜 사진으로 보내기"></button>
   </div>
-  <p class="hint warn">Google 사진 모델은 무료 한도가 없어서, 결제를 켠 API 키로만 만들어지고 한 장마다 요금이 나와요.</p>
+  <p class="hint warn">Cloudflare의 매일 무료 한도로 만들어요. GitHub Secret에 CLOUDFLARE_ACCOUNT_ID와 CLOUDFLARE_API_TOKEN이 있어야 해요.</p>
   <label class="label">셀카 참고 사진<span class="desc">${esc(aiName())}의 얼굴 · 머리 · 분위기를 맞출 때 써요 (최대 4장)</span></label>
   <div class="ref-grid" id="refGrid"></div>
   <button class="btn small" id="refPick">참고 사진 넣기</button>

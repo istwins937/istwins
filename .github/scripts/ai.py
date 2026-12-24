@@ -7,6 +7,7 @@
   python ai.py apply  p.json                       # 만든 결과를 최신 data/chat.json 에 덧붙임 (두 번 해도 같음)
 
 필요한 Secret: GEMINI_API_KEY (서브 키 GEMINI_API_KEY_2 ~ _4 는 있으면 한도 찰 때 차례로), VAULT_KEY
+사진 만들기용: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN
 공개 저장소의 Actions 기록은 누구나 볼 수 있으니 대화 내용은 절대 print 하지 않음.
 """
 import argparse
@@ -184,7 +185,7 @@ def image_cfg(cfg):
             'look': str(c.get('look') or '').strip(), 'per_day': per_day}
 
 
-IMAGE_MODELS = ['gemini-nano-banana-2.1', 'gemini-3.1-flash-image']
+IMAGE_MODELS = ['@cf/black-forest-labs/flux-2-klein-9b', '@cf/black-forest-labs/flux-2-klein-4b']      # Cloudflare (매일 무료 한도)
 
 
 def names(cfg, s):
@@ -305,7 +306,7 @@ def gemini(model_list, system, prompt, max_tokens=4096, temperature=0.95, think_
     sys.exit('AI 호출 실패\n' + '\n'.join(errors))
 
 
-# ---------------------------------------------------------------- 사진 만들기 (Gemini 이미지 모델 · 유료)
+# ---------------------------------------------------------------- 사진 만들기 (@cf/… = Cloudflare Workers AI, 그 밖 = Gemini 이미지 모델 · 유료)
 IMAGE_SECONDS = 170             # 사진 한 장에 쓰는 최대 시간 (사이트가 기다리는 시간 안에 끝나게)
 
 
@@ -347,7 +348,117 @@ def to_jpeg(raw):
         return raw, False
 
 
+def cf_prompt(cfg, ic, kind, desc, nrefs):
+    """FLUX 는 영어를 더 잘 알아들어서 설명을 영어로 옮김 (안 되면 한국어 그대로)"""
+    look = names(cfg, ic['look']) if kind == '셀카' else ''
+    src = f'Scene: {desc}' + (f'\nAppearance: {look}' if look else '')
+    try:
+        src, _ = gemini(models(cfg, 'light'), 'You translate Korean photo descriptions into plain, concrete English for an image model.',
+                        'Translate to English. Keep every visual detail, add nothing. Output only the translation, same line labels.\n\n' + src,
+                        max_tokens=2048, temperature=0.2, think_level='low')
+    except SystemExit:
+        print('[사진 설명 번역 건너뜀]')
+    t = now()
+    out = ['A realistic, candid smartphone photo, vertical framing.', src]
+    if kind == '셀카':
+        if nrefs:
+            out.append('The subject is the same man shown in the reference images: identical face, hairstyle, hair color and earring, '
+                       'in the new pose, outfit and place described above.')
+        out.append('He is an adult man in his mid-20s, alone, fully clothed, taking a casual selfie. Natural skin texture, natural hands.')
+    else:
+        out.append('Only the object or scene, seen from the photographer\'s own point of view.')
+    out.append(f'Local time {t.strftime("%H:%M")}, {t.strftime("%B")}, with matching natural light. Clean image with muted, soft colors.')
+    return '\n'.join(out)
+
+
+def small_ref(d):
+    """참고 사진은 512x512 보다 작아야 함"""
+    from PIL import Image
+    im = Image.open(io.BytesIO(base64.b64decode(d))).convert('RGB')
+    im.thumbnail((504, 504))
+    buf = io.BytesIO()
+    im.save(buf, 'JPEG', quality=92)
+    return buf.getvalue()
+
+
+def multipart(fields, files):
+    b = 'x' + os.urandom(16).hex()
+    out = b''
+    for k, v in fields.items():
+        out += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    for k, v in files.items():
+        out += f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{k}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + v + b'\r\n'
+    return out + f'--{b}--\r\n'.encode(), f'multipart/form-data; boundary={b}'
+
+
+def make_cf(cfg, ic, kind, desc, cf_models):
+    acct = ''.join(os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').split())
+    tok = ''.join(os.environ.get('CLOUDFLARE_API_TOKEN', '').split())
+    if not acct or not tok:
+        print('[사진 실패] CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN 이 없음')
+        return None, False, '', 'cfkey'
+    refs = []
+    if kind == '셀카':
+        for p in ic['refs']:
+            try:
+                refs.append(small_ref(read_image(p)))
+            except Exception as e:
+                print(f'[참고 사진 못 읽음] {type(e).__name__}')
+    body, ctype = multipart({'prompt': cf_prompt(cfg, ic, kind, desc, len(refs)), 'width': 768, 'height': 1024},
+                            {f'input_image_{i}': r for i, r in enumerate(refs)})
+    end = time.time() + IMAGE_SECONDS
+    why = 'error'
+    for model in cf_models:
+        for attempt in range(2):
+            left = end - time.time()
+            if left < 5:
+                return None, False, '', 'timeout'
+            req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}', data=body, method='POST',
+                                         headers={'Content-Type': ctype, 'Authorization': f'Bearer {tok}', 'User-Agent': 'istwins'})
+            try:
+                with urllib.request.urlopen(req, timeout=min(90, left)) as r:
+                    data = json.load(r)
+                res = data.get('result') or data
+                if res.get('image'):
+                    jpg, land = to_jpeg(base64.b64decode(res['image'].split(',')[-1]))
+                    print(f'[사진] {model}')
+                    return jpg, land, model, ''
+                print(f'[사진 안 나옴] {model}')
+                why = 'error'
+                break
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors='replace')
+                low = msg.lower()
+                codes = re.findall(r'"code"\s*:\s*(\d+)', msg)
+                print(f'[사진 실패] {model}: HTTP {e.code} · 코드 {",".join(codes) or "?"}')
+                if e.code in (401, 403) or '7003' in codes:       # 토큰·계정 ID 가 틀림 → 다른 모델도 소용없음
+                    return None, False, '', 'cfkey'
+                if e.code == 429 and ('3036' in codes or 'daily' in low or 'neurons' in low):
+                    return None, False, '', 'cflimit'
+                if (e.code >= 500 or e.code == 429) and attempt == 0:
+                    time.sleep(6)
+                    continue
+                why = 'blocked' if 'flagged' in low or 'nsfw' in low else 'model' if e.code == 404 else 'error'
+                break
+            except Exception as e:
+                print(f'[사진 실패] {model}: {type(e).__name__}')
+                why = 'timeout' if isinstance(e, TimeoutError) else 'error'
+                break
+    return None, False, '', why
+
+
 def make_image(cfg, ic, kind, desc):
+    cf = [m for m in ic['models'] if m.startswith('@cf/')]
+    other = [m for m in ic['models'] if not m.startswith('@cf/')]
+    out = (None, False, '', 'model')
+    if cf:
+        out = make_cf(cfg, ic, kind, desc, cf)
+    if not out[0] and other:
+        out = make_gemini_image(cfg, dict(ic, models=other), kind, desc)
+    return out
+
+
+def make_gemini_image(cfg, ic, kind, desc):
     """→ (jpeg 바이트, 가로 사진인지, 모델, '') 또는 (None, False, '', 이유). 실패해도 답장은 그대로 감"""
     refs = []
     if kind == '셀카':

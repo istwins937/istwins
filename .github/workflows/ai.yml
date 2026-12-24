@@ -3,6 +3,7 @@
 #   GEMINI_API_KEY      : Google AI Studio 에서 받은 키
 #   GEMINI_API_KEY_2~_4 : (있으면) 한도 찼을 때 차례로 쓰는 서브 키
 #   VAULT_KEY           : 사이트 설정 화면에서 만든 열쇠 (데이터 암호화)
+#   CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN : 사진 만들기용 (Workers AI)
 name: ai
 
 on:
@@ -43,6 +44,8 @@ jobs:
       GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
       GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
       VAULT_KEY: ${{ secrets.VAULT_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       MODE: ${{ inputs.mode }}
       DAY: ${{ inputs.date }}
       FORCE: ${{ inputs.force }}
