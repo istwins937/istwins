@@ -11,6 +11,7 @@
 """
 import argparse
 import base64
+import io
 import json
 import os
 import re
@@ -171,6 +172,21 @@ def fix_josa(s):
     return s
 
 
+def image_cfg(cfg):
+    """사진 만들기 설정 (설정 화면 → 사진 만들기). 꺼져 있으면 예전처럼 설명 카드만 보냄"""
+    c = cfg.get('image') or {}
+    try:
+        per_day = int(c.get('per_day') if c.get('per_day') is not None else 5)
+    except (TypeError, ValueError):
+        per_day = 5
+    return {'on': bool(c.get('on')), 'refs': [x for x in c.get('refs') or [] if x][:4],
+            'models': [x.strip() for x in c.get('models') or [] if x.strip()] or IMAGE_MODELS,
+            'look': str(c.get('look') or '').strip(), 'per_day': per_day}
+
+
+IMAGE_MODELS = ['gemini-nano-banana-2.1', 'gemini-3.1-flash-image']
+
+
 def names(cfg, s):
     return fix_josa(s.replace('{ai}', C(cfg, 'ai_name')).replace('{user}', C(cfg, 'user_name')))
 
@@ -185,7 +201,7 @@ def system_prompt(cfg):
         style = ('- 행동 묘사(*…*, (웃음) 같은 괄호)는 쓰지 말고, 실제로 보낼 말만 써.\n'
                  '- 말은 영어로 하고, 영어 한 덩어리(말풍선 하나, 편지는 문단 하나)마다 바로 다음 줄에 그 한국어 번역을 괄호로 붙여.\n'
                  '  예)\n  Hi! Did you sleep well?\n  (안녕! 잘 잤어?)\n'
-                 '- 괄호는 한국어 번역과 사진에만 써. 사진 카드 (사진: …) 는 한국어로만, 번역 없이 써.\n')
+                 '- 괄호는 한국어 번역과 사진에만 써. 사진 카드 (사진: …), (셀카: …) 는 한국어로만, 번역 없이 써.\n')
     else:
         style = '- 행동 묘사(*…*, (웃음) 같은 괄호)는 쓰지 말고, 실제로 보낼 말만 써.\n'
     parts.append(names(cfg, '형식 규칙\n- 지금은 {ai}이(가) {user}와(과) 휴대폰 메신저로 대화하는 상황이야.\n'
@@ -289,6 +305,141 @@ def gemini(model_list, system, prompt, max_tokens=4096, temperature=0.95, think_
     sys.exit('AI 호출 실패\n' + '\n'.join(errors))
 
 
+# ---------------------------------------------------------------- 사진 만들기 (Gemini 이미지 모델 · 유료)
+IMAGE_SECONDS = 170             # 사진 한 장에 쓰는 최대 시간 (사이트가 기다리는 시간 안에 끝나게)
+
+
+def read_image(p):
+    with open(path(p), encoding='utf-8') as f:
+        return base64.b64encode(unseal(f.read())).decode()
+
+
+def image_prompt(cfg, ic, kind, desc, refs):
+    t = now()
+    out = ['Create ONE realistic photo that looks like it was casually taken on a smartphone and sent in a private chat.',
+           f'What the photo shows (Korean): {desc}',
+           f'Local time: {t.strftime("%H:%M")}, month {t.month}. Match the light and season to this unless the description says otherwise.']
+    if kind == '셀카':
+        out.append('The person is a fictional adult man in his mid-20s. This is his own photo of himself: '
+                   'a front-camera selfie, a mirror selfie, or a snapshot, whichever fits the description.')
+        if refs:
+            out.append('The attached images are references for this same fictional character. Keep his face, hair and overall mood consistent with them, '
+                       'but do NOT copy their pose, clothes or background; follow the description instead.')
+        if ic['look']:
+            out.append(f'His look (Korean): {names(cfg, ic["look"])}')
+        out.append('Fully clothed, everyday, non-suggestive. Natural hands and skin texture.')
+    else:
+        out.append('Do not show any person\'s face. Show the object or scene as the sender would see it.')
+    out.append('Vertical 3:4. No text, captions, watermark, borders, collage or phone UI.')
+    return '\n'.join(out)
+
+
+def to_jpeg(raw):
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw)).convert('RGB')
+        im.thumbnail((1280, 1280))
+        buf = io.BytesIO()
+        im.save(buf, 'JPEG', quality=86)
+        return buf.getvalue(), im.width > im.height
+    except Exception as e:
+        print(f'[사진 줄이기 건너뜀] {type(e).__name__}')
+        return raw, False
+
+
+def make_image(cfg, ic, kind, desc):
+    """→ (jpeg 바이트, 가로 사진인지, 모델, '') 또는 (None, False, '', 이유). 실패해도 답장은 그대로 감"""
+    refs = []
+    if kind == '셀카':
+        for p in ic['refs']:
+            try:
+                refs.append(read_image(p))
+            except Exception as e:
+                print(f'[참고 사진 못 읽음] {type(e).__name__}')
+    parts = [{'inlineData': {'mimeType': 'image/jpeg', 'data': d}} for d in refs]
+    parts.append({'text': image_prompt(cfg, ic, kind, desc, refs)})
+    ratio = {'aspectRatio': '3:4'}
+    shapes = [{'imageConfig': ratio}, {'responseFormat': {'image': ratio}}, {}]     # 모델마다 받는 이름이 달라서 차례로
+    end = time.time() + IMAGE_SECONDS
+    why = 'error'
+    for model in ic['models']:
+        skip = False
+        for name, key in api_keys():
+            shape = tries = 0
+            while not skip:
+                left = end - time.time()
+                if left < 5:
+                    return None, False, '', 'timeout'
+                body = {'contents': [{'role': 'user', 'parts': parts}],
+                        'generationConfig': {'responseModalities': ['TEXT', 'IMAGE'], **shapes[shape]}}
+                req = urllib.request.Request(
+                    f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                    data=json.dumps(body).encode(), method='POST',
+                    headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+                try:
+                    with urllib.request.urlopen(req, timeout=min(120, left)) as r:
+                        data = json.load(r)
+                    cand = (data.get('candidates') or [{}])[0]
+                    for part in (cand.get('content') or {}).get('parts') or []:
+                        d = part.get('inlineData') or part.get('inline_data')
+                        if d and d.get('data') and not part.get('thought'):
+                            jpg, land = to_jpeg(base64.b64decode(d['data']))
+                            print(f'[사진] {model} · {name}')
+                            return jpg, land, model, ''
+                    print(f'[사진 안 나옴] {model}: {cand.get("finishReason") or (data.get("promptFeedback") or {}).get("blockReason")}')
+                    why = 'blocked'
+                    skip = True
+                except urllib.error.HTTPError as e:
+                    msg = e.read().decode(errors='replace')
+                    print(f'[사진 실패] {model} · {name}: HTTP {e.code}')
+                    low = msg.lower()
+                    if e.code == 400 and 'api key' not in low and 'billed' not in low and 'billing' not in low:
+                        if 'unknown name' in low and shape < 2:
+                            shape += 1
+                            continue
+                        why, skip = 'error', True
+                    elif e.code == 404:
+                        why, skip = 'model', True
+                    elif e.code in (500, 503) and tries == 0:
+                        tries = 1
+                        time.sleep(5)
+                        continue
+                    elif e.code in (400, 401, 402, 403, 429):
+                        why = 'billing'         # 무료 키는 한도 0 으로 429 가 옴
+                    else:
+                        why = 'error'
+                    break
+                except Exception as e:
+                    print(f'[사진 실패] {model} · {name}: {type(e).__name__}')
+                    why = 'error'
+                    break
+            if skip:
+                break
+    return None, False, '', why
+
+
+def photos_today(store):
+    day = now().strftime('%Y-%m-%d')
+    return sum(1 for r in store['chat'] if r['from'] == 'ai' and r.get('img') and r['at'][:10] == day)
+
+
+def attach_photo(rows, cfg, ic):
+    """답장 속 (사진: …)/(셀카: …) 하나를 진짜 사진으로 바꿈. → 저장할 파일 {경로: base64}"""
+    for r in rows:
+        m = PHOTO.fullmatch(r['text'])
+        if not m:
+            continue
+        kind = '셀카' if m.group(1) == '셀카' or m.group(2).strip().startswith('셀카') else '사진'
+        jpg, land, model, why = make_image(cfg, ic, kind, m.group(2).strip())
+        if not jpg:
+            r['img_err'] = why
+            return {}
+        p = f"data/images/chat/{int(time.time() * 1000)}_{os.urandom(3).hex()}.enc"
+        r.update(text='', img=p, land=land, cap=f'{m.group(1)}: {m.group(2).strip()}', img_model=model)
+        return {p: base64.b64encode(jpg).decode()}
+    return {}
+
+
 # ---------------------------------------------------------------- 저장소 읽기
 def load_store():
     s = load(STORE, {}) or {}
@@ -322,7 +473,7 @@ def history(store, cfg, n=None, days=None):
     def line(r):
         t = f"[{r['at'][5:16].replace('T', ' ')}] {who(cfg, r)}: "
         if r.get('img'):
-            return t + f"(사진을 보냄{' — 아래 첨부' if r.get('_new') else ''}) {r.get('text') or ''}".rstrip()
+            return t + f"(사진을 보냄{' — 아래 첨부' if r.get('_new') else ''}{' — ' + r['cap'] if r.get('cap') else ''}) {r.get('text') or ''}".rstrip()
         return t + r['text']
     return '\n'.join(line(r) for r in rows)
 
@@ -332,9 +483,14 @@ def memory(store):
 
 
 # ---------------------------------------------------------------- 답을 말풍선으로
-PHOTO = re.compile(r'\(\s*사진\s*[:：]\s*([^()]+?)\s*\)')
+PHOTO = re.compile(r'\(\s*(사진|셀카)\s*[:：]\s*([^()]+?)\s*\)')
 PHOTO_RULE = ('- 아주 가끔(대화 여러 번에 한 번 정도), 상황에 어울릴 때만 사진을 보낼 수 있어. '
               '그때는 말풍선 하나를 통째로 (사진: 무엇을 찍은 사진인지 짧은 설명) 형식으로 써. 괄호는 사진에만 써.')
+PHOTO_ON_RULE = ('- 네가 보내는 사진은 실제 사진으로 만들어져서 전송돼. 한 번에 한 장만.\n'
+                 '- 네 모습이 나오는 사진은 (사진: …) 대신 (셀카: …) 로 써. 풍경·음식·물건은 그대로 (사진: …).\n'
+                 '- 설명에는 장소, 구도, 빛, 셀카라면 옷차림과 표정까지 한 문장으로 구체적으로 써. 설명 안에 괄호는 쓰지 마.\n'
+                 '- {user}이(가) 사진이나 셀카를 보내 달라고 하면 위 빈도와 상관없이 보내 줘.')
+PHOTO_OFF_TODAY = '- 오늘은 사진을 더 보낼 수 없어. (사진: …), (셀카: …) 를 쓰지 말고, 부탁받으면 자연스럽게 다음에 보내겠다고 해.'
 SENT_END = re.compile(r'(?<=[.!?…~])\s+(?=\S)')
 
 
@@ -354,7 +510,7 @@ def bubbles(cfg, text):
     limit = int(C(cfg, 'max_bubbles'))
     name = re.escape(C(cfg, 'ai_name'))
     tr = bool(C(cfg, 'translate'))
-    text = PHOTO.sub(lambda m: f'\n(사진: {m.group(1).strip()})\n', clean(text, keep_paren=tr))
+    text = PHOTO.sub(lambda m: f'\n({m.group(1)}: {m.group(2).strip()})\n', clean(text, keep_paren=tr))
     parts = []
     for p in re.split(r'\n+', text):
         p = re.sub(rf'^{name}\s*[:：]\s*', '', p.strip()).strip().strip('"“”').strip()
@@ -415,6 +571,10 @@ def make_chat(store, cfg):
               f"# 쓰는 법\n{names(cfg, P(cfg, 'chat', '짧은 말풍선 1~3개. 메신저처럼 자연스럽게.'))}\n"
               f"- 말풍선마다 줄을 바꿔. 메시지 본문만, 최대 {C(cfg, 'max_bubbles')}줄.\n"
               f"{names(cfg, P(cfg, 'photo', PHOTO_RULE))}")
+    ic = image_cfg(cfg)
+    if ic['on']:
+        can = photos_today(store) < ic['per_day']
+        prompt += '\n' + names(cfg, PHOTO_ON_RULE if can else PHOTO_OFF_TODAY)
     if imgs:
         prompt += fix_josa(f'\n- {u}이(가) 사진을 보냈어 (첨부). 사진을 직접 보고 그 내용에 맞게 반응해.')
     text, model = gemini(models(cfg, 'light'), system_prompt(cfg), prompt, temperature=float(C(cfg, 'temperature')),
@@ -422,6 +582,10 @@ def make_chat(store, cfg):
     at = stamp()
     patch = {'chat': [{'id': new_id('a'), 'from': 'ai', 'text': b, 'at': at, 'model': model} for b in bubbles(cfg, text)],
              'answered_upto': max(r['at'] for r in pending)}
+    if ic['on'] and can:
+        files = attach_photo(patch['chat'], cfg, ic)
+        if files:
+            patch['files'] = files
     mem = make_memory(store, cfg, extra_chat=patch['chat'])
     if mem:
         patch['memory'] = mem
@@ -480,7 +644,7 @@ def make_memory(store, cfg, extra_chat=(), letter=None, force=False):
         return None
     if not rows and not letter:
         return None
-    convo = '\n'.join(f"[{r['at'][5:16].replace('T', ' ')}] {who(cfg, r)}: {r.get('text') or '(사진)'}" for r in rows[-200:])
+    convo = '\n'.join(f"[{r['at'][5:16].replace('T', ' ')}] {who(cfg, r)}: {r.get('text') or '(' + (r.get('cap') or '사진') + ')'}" for r in rows[-200:])
     lt = f"\n\n# 오늘 쓴 편지\n{letter[1]}" if letter else ''
     u, a = C(cfg, 'user_name'), C(cfg, 'ai_name')
     prompt = (fix_josa(f"아래는 기존 기억과 그 뒤로 나눈 대화야. {a}이(가) {u}와(과) 대화할 때 참고할 기억을 ") +
@@ -520,6 +684,10 @@ def archive(chat):
 
 def apply(store, patch):
     store.pop('view', None)
+    for p, d in (patch.get('files') or {}).items():      # 만든 사진 (암호화해서 저장)
+        os.makedirs(os.path.dirname(path(p)), exist_ok=True)
+        with open(path(p), 'w', encoding='utf-8') as f:
+            f.write(seal(base64.b64decode(d)))
     ids = {r.get('id') for r in store['chat']}
     for r in patch.get('chat') or []:
         if r['id'] not in ids:
