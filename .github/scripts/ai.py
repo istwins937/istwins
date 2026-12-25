@@ -315,6 +315,12 @@ def read_image(p):
         return base64.b64encode(unseal(f.read())).decode()
 
 
+# 이미지 모델은 "없애라"보다 "이렇게 해라"를 잘 알아들어서 원하는 피부를 그대로 적음
+SKIN = ('Flawless smooth porcelain skin, even pale complexion, completely clean-shaven with a smooth jaw and upper lip, '
+        'fresh and well-rested face in his early-to-mid 20s, soft refined features. '
+        'Soft diffused flattering light on the face, gentle beauty-camera smoothing, slightly soft focus.')
+
+
 def image_prompt(cfg, ic, kind, desc, refs):
     t = now()
     out = ['Create ONE realistic photo that looks like it was casually taken on a smartphone and sent in a private chat.',
@@ -328,7 +334,8 @@ def image_prompt(cfg, ic, kind, desc, refs):
                        'but do NOT copy their pose, clothes or background; follow the description instead.')
         if ic['look']:
             out.append(f'His look (Korean): {names(cfg, ic["look"])}')
-        out.append('Fully clothed, everyday, non-suggestive. Natural hands and skin texture.')
+        out.append('Fully clothed, everyday, non-suggestive. Natural hands.')
+        out.append(SKIN)
     else:
         out.append('Do not show any person\'s face. Show the object or scene as the sender would see it.')
     out.append('Vertical 3:4. No text, captions, watermark, borders, collage or phone UI.')
@@ -364,7 +371,8 @@ def cf_prompt(cfg, ic, kind, desc, nrefs):
         if nrefs:
             out.append('The subject is the same man shown in the reference images: identical face, hairstyle, hair color and earring, '
                        'in the new pose, outfit and place described above.')
-        out.append('He is an adult man in his mid-20s, alone, fully clothed, taking a casual selfie. Natural skin texture, natural hands.')
+        out.append('He is an adult man in his mid-20s, alone, fully clothed, taking a casual selfie. Natural hands.')
+        out.append(SKIN)
     else:
         out.append('Only the object or scene, seen from the photographer\'s own point of view.')
     out.append(f'Local time {t.strftime("%H:%M")}, {t.strftime("%B")}, with matching natural light. Clean image with muted, soft colors.')
