@@ -366,17 +366,23 @@ def cf_prompt(cfg, ic, kind, desc, nrefs):
     except SystemExit:
         print('[사진 설명 번역 건너뜀]')
     t = now()
-    out = ['A realistic, candid smartphone photo, vertical framing.', src]
-    if kind == '셀카':
-        if nrefs:
-            out.append('The subject is the same man shown in the reference images: identical face, hairstyle, hair color and earring, '
-                       'in the new pose, outfit and place described above.')
-        out.append('He is an adult man in his mid-20s, alone, fully clothed, taking a casual selfie. Natural hands.')
-        out.append(SKIN)
-    else:
-        out.append('Only the object or scene, seen from the photographer\'s own point of view.')
-    out.append(f'Local time {t.strftime("%H:%M")}, {t.strftime("%B")}, with matching natural light. Clean image with muted, soft colors.')
-    return '\n'.join(out)
+    when = f'Local time {t.strftime("%H:%M")}, {t.strftime("%B")}.'
+    if kind != '셀카':
+        return '\n'.join(['A realistic, candid smartphone photo, vertical framing.', src,
+                          'Only the object or scene, seen from the photographer\'s own point of view.',
+                          when + ' Matching natural light, muted soft colors.'])
+    if not nrefs:
+        return '\n'.join(['A realistic smartphone selfie, vertical close-up.', src,
+                          'An adult man in his mid-20s, alone, fully clothed.', SKIN, when + ' Muted, cool, desaturated colors.'])
+    # 참고 사진이 있으면 얼굴은 말로 설명하지 않고 사진만 따라가게 (말이 많을수록 딴 얼굴이 됨)
+    which = 'image 0' if nrefs == 1 else 'images 0 to ' + str(nrefs - 1)
+    return '\n'.join([
+        f'A new selfie of the exact same man as in {which}. Copy his face precisely from the reference images: '
+        'same face shape, eyes, nose, lips, jawline, skin, silver-white hair and earring.',
+        f'Only the pose, outfit and place are new. {src}',
+        'Close-up portrait: his head and shoulders fill the frame. Calm, languid expression with relaxed closed or barely parted lips.',
+        'Same photographic style as the reference images: soft dim diffused light, muted cool desaturated colors, smooth clear skin, clean-shaven.',
+        'He is an adult in his mid-20s, alone, fully clothed. ' + when])
 
 
 def small_ref(d):
@@ -608,6 +614,7 @@ PHOTO_RULE = ('- 아주 가끔(대화 여러 번에 한 번 정도), 상황에 �
 PHOTO_ON_RULE = ('- 네가 보내는 사진은 실제 사진으로 만들어져서 전송돼. 한 번에 한 장만.\n'
                  '- 네 모습이 나오는 사진은 (사진: …) 대신 (셀카: …) 로 써. 풍경·음식·물건은 그대로 (사진: …).\n'
                  '- 설명에는 장소, 구도, 빛, 셀카라면 옷차림과 표정까지 한 문장으로 구체적으로 써. 설명 안에 괄호는 쓰지 마.\n'
+                 '- 셀카는 얼굴이 크게 나오는 가까운 구도로, 표정은 활짝 웃기보다 무심하거나 나른하게, 빛은 은은하게 써. 얼굴 생김새는 설명하지 마.\n'
                  '- {user}이(가) 사진이나 셀카를 보내 달라고 하면 위 빈도와 상관없이 보내 줘.')
 PHOTO_OFF_TODAY = '- 오늘은 사진을 더 보낼 수 없어. (사진: …), (셀카: …) 를 쓰지 말고, 부탁받으면 자연스럽게 다음에 보내겠다고 해.'
 SENT_END = re.compile(r'(?<=[.!?…~])\s+(?=\S)')
